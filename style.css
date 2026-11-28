@@ -1,6 +1,7 @@
 /* ============================================================
    YPORÃ · ESTILOS (style.css)
    ============================================================ */
+
 :root {
   --blue-deep: #0A3D62;
   --blue-main: #1A7FC1;
@@ -21,6 +22,7 @@
   --shadow-lg: 0 24px 64px rgba(10, 61, 98, 0.18);
 }
 
+/* ── Base e estrutura geral ── */
 *,
 *::before,
 *::after {
@@ -51,6 +53,32 @@ section {
   margin: 0 auto;
 }
 
+.section-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue-main);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  color: var(--blue-deep);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  font-size: clamp(15px, 1.1vw, 16.5px);
+  color: var(--gray-600);
+  line-height: 1.7;
+  max-width: min(100%, 78ch);
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
 /* ── Cabeçalho ── */
 header {
   position: fixed;
@@ -64,7 +92,7 @@ header {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(91, 184, 245, 0.18);
-  transition: box-shadow .3s;
+  transition: box-shadow 0.3s;
 }
 
 header.scrolled {
@@ -95,14 +123,12 @@ header.scrolled {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  /* Aumenta o respiro entre "Yporã" e "Paraíso do Tocantins" */
   line-height: 1.05;
 }
 
 .logo-text strong {
   font-family: var(--font-display);
   font-size: 24px;
-  /* Destaca melhor o nome "Yporã" ao lado da logo */
   color: var(--blue-deep);
   letter-spacing: -0.3px;
 }
@@ -122,12 +148,12 @@ nav {
 
 nav a {
   padding: 8px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
   font-weight: 500;
   color: var(--gray-600);
   text-decoration: none;
-  transition: all .2s;
+  transition: all 0.2s;
 }
 
 nav a:hover,
@@ -141,13 +167,13 @@ nav a:hover {
 
 .btn-nav {
   padding: 9px 20px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--blue-main);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: all .2s;
+  transition: all 0.2s;
   margin-left: 8px;
 }
 
@@ -163,7 +189,7 @@ nav a:hover {
   color: var(--blue-deep);
   font-size: 22px;
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -227,32 +253,6 @@ nav a:hover {
   top: 25%;
   right: 30%;
   animation-delay: 4s;
-}
-
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes pulse {
-
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.5;
-    transform: scale(1.4);
-  }
 }
 
 .hero-inner {
@@ -339,7 +339,7 @@ nav a:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: all .25s;
+  transition: all 0.25s;
 }
 
 .btn-primary {
@@ -417,6 +417,38 @@ nav a:hover {
   color: var(--blue-main);
   font-size: 12px;
   font-weight: 700;
+}
+
+.hero-month-selector {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hero-month-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+.hero-month-btn.badge-good {
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.hero-month-btn.badge-good:hover {
+  background: rgba(26, 127, 193, 0.18);
+  border-color: rgba(26, 127, 193, 0.35);
+}
+
+.hero-month-selector .month-options {
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 165px;
+  z-index: 20;
 }
 
 .quality-circle {
@@ -504,7 +536,7 @@ nav a:hover {
   border: 1px solid rgba(26, 127, 193, 0.12);
   border-radius: 14px;
   padding: 14px 16px;
-  transition: border-color .2s, background .2s;
+  transition: border-color 0.2s, background 0.2s;
 }
 
 .param-item:hover {
@@ -569,34 +601,7 @@ nav a:hover {
   font-weight: 500;
 }
 
-/* ── Títulos comuns de seção ── */
-.section-tag {
-  display: inline-block;
-  margin-bottom: 12px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--blue-main);
-}
-
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 44px);
-  color: var(--blue-deep);
-  line-height: 1.15;
-  margin-bottom: 16px;
-}
-
-.section-sub {
-  font-size: clamp(15px, 1.1vw, 16.5px);
-  color: var(--gray-600);
-  line-height: 1.7;
-  max-width: min(100%, 78ch);
-  margin-bottom: clamp(32px, 5vw, 56px);
-}
-
-/* ── Mapa dos PCQs & Tabela de Padrões ── */
+/* ── Mapa dos PCQs e Tabela de Padrões ── */
 .map-section {
   background: var(--gray-100);
 }
@@ -604,7 +609,7 @@ nav a:hover {
 .map-standards-head {
   margin-bottom: 20px;
   position: relative;
-  z-index: 5;
+  z-index: 30;
 }
 
 .map-layout {
@@ -634,7 +639,7 @@ nav a:hover {
   margin-bottom: 4px;
 }
 
-.map-standards>p {
+.map-standards > p {
   font-size: 13px;
   color: var(--gray-600);
   margin-bottom: 14px;
@@ -688,6 +693,83 @@ nav a:hover {
   border-color: rgba(192, 57, 43, 0.25);
 }
 
+.quality-pill.neutral {
+  background: rgba(90, 122, 149, 0.14);
+  color: var(--gray-600);
+  border-color: rgba(90, 122, 149, 0.28);
+}
+
+/* Seletor de mês */
+.month-selector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.month-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+#monthButton {
+  background: var(--blue-main);
+  color: var(--white);
+  border: none;
+  border-radius: 100px;
+  padding: 5px 14px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  transition: background 0.2s;
+}
+
+#monthButton:hover {
+  background: var(--blue-deep);
+}
+
+.month-options {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 5px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  min-width: 140px;
+}
+
+.month-options.show {
+  display: block;
+}
+
+.month-options button {
+  display: block;
+  width: 100%;
+  border: none;
+  background: #fff;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.month-options button:hover {
+  background: #f0f0f0;
+}
+
+.month-options button.selected {
+  background: var(--blue-glass);
+  color: var(--blue-deep);
+  font-weight: 700;
+}
+
+/* Tabela de parâmetros */
 .table-wrapper {
   overflow-x: auto;
   border-radius: var(--radius);
@@ -719,7 +801,7 @@ thead th {
 
 tbody tr {
   border-bottom: 1px solid var(--gray-100);
-  transition: background .15s;
+  transition: background 0.15s;
 }
 
 tbody tr:hover {
@@ -761,77 +843,7 @@ tbody td:first-child {
   border-top: 1px solid var(--gray-100);
 }
 
-/* Seletor de mês */
-.month-selector {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.month-label {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--gray-600);
-}
-
-#monthButton {
-  background: var(--blue-main);
-  color: var(--white);
-  border: none;
-  border-radius: 100px;
-  padding: 5px 14px;
-  cursor: pointer;
-  font-size: 12.5px;
-  font-weight: 700;
-  font-family: var(--font-body);
-  transition: background .2s;
-}
-
-#monthButton:hover {
-  background: var(--blue-deep);
-}
-
-.month-options {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  margin-top: 5px;
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  z-index: 1000;
-  min-width: 140px;
-}
-
-.month-options.show {
-  display: block;
-}
-
-.month-options button {
-  display: block;
-  width: 100%;
-  border: none;
-  background: #fff;
-  padding: 10px 14px;
-  text-align: left;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.month-options button:hover {
-  background: #f0f0f0;
-}
-
-.month-options button.selected {
-  background: var(--blue-glass);
-  color: var(--blue-deep);
-  font-weight: 700;
-}
-
-/* Lista de pontos e painel */
+/* Lista de pontos e painel lateral */
 .pcq-list-block {
   display: flex;
   flex-direction: column;
@@ -857,7 +869,7 @@ tbody td:first-child {
   padding: 14px 16px;
   border: 1.5px solid var(--gray-300);
   cursor: pointer;
-  transition: all .2s;
+  transition: all 0.2s;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -977,7 +989,7 @@ tbody td:first-child {
   overflow: hidden;
   cursor: pointer;
   font-family: var(--font-body);
-  transition: transform .25s, box-shadow .25s;
+  transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .sample-card:hover {
@@ -1000,7 +1012,7 @@ tbody td:first-child {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .4s;
+  transition: transform 0.4s;
 }
 
 .sample-card:hover .sample-img img {
@@ -1048,7 +1060,7 @@ tbody td:first-child {
 
 .media-card {
   background: #fff;
-  border-radius: 16px;
+  border-radius: var(--radius);
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(26, 127, 193, 0.08);
 }
@@ -1119,7 +1131,7 @@ tbody td:first-child {
   padding: 24px 20px;
   text-align: center;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: all .25s;
+  transition: all 0.25s;
 }
 
 .team-card:hover {
@@ -1236,6 +1248,25 @@ footer {
   color: var(--blue-light);
 }
 
+.footer-col a.footer-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.footer-icon {
+  flex-shrink: 0;
+  color: var(--blue-light);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.footer-col a.footer-contact-link:hover .footer-icon {
+  transform: scale(1.08);
+  color: var(--white);
+}
+
 .footer-bottom {
   max-width: 1200px;
   margin: 24px auto 0;
@@ -1261,7 +1292,7 @@ footer {
 .modal-content {
   background: #fff;
   padding: 24px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   width: 90%;
   max-width: 800px;
   max-height: 85vh;
@@ -1367,7 +1398,7 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background .2s;
+  transition: background 0.2s;
 }
 
 .sample-nav:hover {
@@ -1399,11 +1430,35 @@ footer {
   font-family: inherit;
 }
 
-/* ── Animação de entrada ── */
+/* ── Animações ── */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(1.4);
+  }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity .6s ease, transform .6s ease;
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .reveal.visible {
@@ -1411,7 +1466,7 @@ footer {
   transform: translateY(0);
 }
 
-/* ── Responsividade e adaptação a diferentes telas ── */
+/* ── Responsividade ── */
 @media (max-width: 1024px) {
   .samples-grid {
     grid-template-columns: repeat(3, 1fr);

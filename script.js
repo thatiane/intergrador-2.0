@@ -95,6 +95,7 @@ const temMeses = () => typeof monthNames !== "undefined" && monthNames && typeof
 
 const mesesChaves = temMeses() ? Object.keys(monthNames) : [];
 let currentMonth = mesesChaves[mesesChaves.length - 1] || "novembro";
+let heroMonth = mesesChaves[mesesChaves.length - 1] || "novembro";
 let currentSample = 0;
 
 // ============================================================
@@ -254,6 +255,7 @@ function atualizarStatusContextoTabela(data, mes) {
     if (pill) {
       pill.textContent = rotulo;
       pill.classList.remove("bad");
+      pill.classList.add("neutral");
     }
     if (nota) {
       nota.textContent = observacao;
@@ -265,7 +267,10 @@ function atualizarStatusContextoTabela(data, mes) {
   const qualidade = Object.keys(mes).length ? verificarQualidade(mes) : "Sem dados";
   if (pill) {
     pill.textContent = qualidade;
-    pill.classList.toggle("bad", qualidade === "Fora do padrão");
+    const isForaPadrao = qualidade === "Fora do padrão";
+    const isSemRegistro = qualidade === "Sem dados";
+    pill.classList.toggle("bad", isForaPadrao);
+    pill.classList.toggle("neutral", isSemRegistro);
   }
   if (nota) {
     nota.textContent = "";
@@ -492,12 +497,12 @@ function calcularMediaParametro(entradas, mes, parametro) {
   });
 }
 
-function atualizarResumoInicial() {
+function atualizarResumoInicial(mesSelecionado = heroMonth) {
   if (!temDadosPCQ() || !temMeses()) return;
 
   const entradas = Object.entries(pcqData);
   const chaves = Object.keys(monthNames);
-  const mes = chaves[chaves.length - 1];
+  const mes = monthNames[mesSelecionado] ? mesSelecionado : (chaves[chaves.length - 1] || "novembro");
   const rotuloMes = monthNames[mes] || "";
 
   let analisados = 0;
@@ -524,6 +529,7 @@ function atualizarResumoInicial() {
 
   const textMap = {
     homeTotalPoints: `${entradas.length} PCQs monitorados`,
+    homeTotalPointsNum: String(entradas.length),
     homeAnalyzedCount: String(analisados),
     homeCompliantCount: String(conformes),
     homeNonCompliantCount: String(foraPadrao),
@@ -542,6 +548,56 @@ function atualizarResumoInicial() {
     const el = document.getElementById(id);
     if (el) el.textContent = texto;
   });
+}
+
+function configurarSeletorMesHero() {
+  const heroMonthButton = document.getElementById("heroMonthButton");
+  const heroMonthOptions = document.getElementById("heroMonthOptions");
+  if (!heroMonthButton || !heroMonthOptions || !temMeses()) return;
+
+  heroMonthOptions.innerHTML = Object.entries(monthNames)
+    .map(([chave, rotulo]) => `<button type="button" role="option" data-month="${chave}">${rotulo}</button>`)
+    .join("");
+
+  function marcarMesHero() {
+    if (monthNames[heroMonth]) {
+      heroMonthButton.textContent = `${monthNames[heroMonth]} ▾`;
+    }
+    heroMonthOptions.querySelectorAll("button").forEach(btn => {
+      const selecionado = btn.dataset.month === heroMonth;
+      btn.classList.toggle("selected", selecionado);
+      btn.setAttribute("aria-selected", String(selecionado));
+    });
+  }
+
+  heroMonthButton.addEventListener("click", event => {
+    event.stopPropagation();
+    const vaiAbrir = !heroMonthOptions.classList.contains("show");
+    document.querySelectorAll(".month-options.show").forEach(menu => menu.classList.remove("show"));
+    heroMonthOptions.classList.toggle("show", vaiAbrir);
+    heroMonthButton.setAttribute("aria-expanded", String(vaiAbrir));
+  });
+
+  heroMonthOptions.addEventListener("click", event => {
+    const button = event.target.closest("button[data-month]");
+    if (!button) return;
+
+    event.stopPropagation();
+    heroMonth = button.dataset.month;
+
+    marcarMesHero();
+    atualizarResumoInicial(heroMonth);
+
+    heroMonthOptions.classList.remove("show");
+    heroMonthButton.setAttribute("aria-expanded", "false");
+  });
+
+  document.addEventListener("click", () => {
+    heroMonthOptions.classList.remove("show");
+    heroMonthButton.setAttribute("aria-expanded", "false");
+  });
+
+  marcarMesHero();
 }
 
 // ============================================================
@@ -668,6 +724,7 @@ function configurarGaleriaAmostras() {
 configurarNavegacao();
 renderizarListaPCQ();
 configurarSeletorMes();
+configurarSeletorMesHero();
 
 const primeiroPonto = temDadosPCQ() ? (Object.keys(pcqData)[0] || "P1") : "P1";
 updatePCQ(primeiroPonto);
@@ -677,6 +734,7 @@ atualizarResumoInicial();
 configurarModais();
 configurarGaleriaAmostras();
 configurarRevelacao();
+
 
 window.addEventListener("load", sincronizarAlturaMapaTabela);
 window.addEventListener("resize", sincronizarAlturaMapaTabela);

@@ -30,7 +30,7 @@
       <a href="#amostras">Amostras</a>
       <a href="#conscientizacao">Conscientização</a>
       <a href="#sobre">Sobre nós</a>
-      
+
     </nav>
   </header>
 
@@ -65,8 +65,15 @@
       <div class="hero-visual">
         <div class="water-card">
           <div class="card-header-row">
-            <h3>Qualidade Atual da Água</h3>
-            <span class="badge-good" id="homeQualityStatus">Resumo · Novembro/2026</span>
+            <h3>Análise da Qualidade da Água</h3>
+            <div class="month-selector hero-month-selector">
+              <span class="hero-month-label">Selecione o mês:</span>
+              <button type="button" id="heroMonthButton" class="badge-good hero-month-btn" aria-haspopup="listbox"
+                aria-expanded="false">
+                Novembro/2026 ▾
+              </button>
+              <div id="heroMonthOptions" class="month-options" role="listbox"></div>
+            </div>
           </div>
 
           <div class="quality-circle">
@@ -74,7 +81,7 @@
             <small>PCQs monitorados</small>
           </div>
 
-          <p class="card-subtitle">Panorama da coleta mais recente:</p>
+          <p class="card-subtitle">Panorama da coleta do mês selecionado:</p>
 
           <div class="hero-compliance-grid">
             <div class="compliance-box">
@@ -88,13 +95,13 @@
 
             </div>
             <div class="compliance-box warn">
-              <span class="compliance-label">Fora do padrão</span>
+              <span class="compliance-label">Fora do<br>padrão</span>
               <strong class="compliance-value" id="homeNonCompliantCount">11</strong>
 
             </div>
           </div>
 
-          <p class="card-subtitle">Médias dos pontos analisados no mês:</p>
+          <p class="card-subtitle">Médias dos parâmetros<br>(todos os pontos analisados no mês):</p>
 
           <div class="params-grid">
             <div class="param-item">
@@ -171,8 +178,10 @@
               <button type="button" data-month="novembro">Novembro/2026</button>
             </div>
           </div>
-          <span class="context-item"><strong class="context-label">Setor:</strong> <span id="paramsPoint">Novo Jardim Paulista</span></span>
-          <span class="context-item"><strong class="context-label">Situação:</strong> <span id="paramsQuality" class="quality-pill">A definir</span></span>
+          <span class="context-item"><strong class="context-label">Setor:</strong> <span id="paramsPoint">Novo Jardim
+              Paulista</span></span>
+          <span class="context-item"><strong class="context-label">Situação:</strong> <span id="paramsQuality"
+              class="quality-pill">A definir</span></span>
         </div>
       </div>
       <div class="map-layout reveal">
@@ -439,25 +448,29 @@
       <div class="reveal">
         <span class="section-tag">ℹ️ Sobre nós</span>
         <h2 class="section-title">Equipe, orientação e parcerias</h2>
-        <p class="section-sub">As atividades são desenvolvidas no <i>campus</i> Paraíso do Tocantins do Instituto Federal do Tocantins (IFTO), reunindo
+        <p class="section-sub">As atividades são desenvolvidas no <i>campus</i> Paraíso do Tocantins do Instituto
+          Federal do Tocantins (IFTO), reunindo
           estudantes dos cursos técnicos integrados ao ensino médio: o <strong>2º ano de Meio Ambiente</strong> atua nas
           análises da água no âmbito do projeto de extensão <em>“Água boa é um Paraíso”</em>, sob orientação da
           <strong>Profa. Dra. Rejane Freitas Benevides</strong>, e o <strong>3º ano de Informática</strong> atua no
           desenvolvimento do <strong>Yporã</strong>, sob orientação da <strong>Profa. Dra. Thatiane de Oliveira
-          Rosa</strong>.</p>
+            Rosa</strong>.
+        </p>
       </div>
       <div class="team-grid reveal">
         <div class="team-card team-card-clickable" role="button" tabindex="0" onclick="openModal('modal-tecnica')"
           onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openModal('modal-tecnica'); }">
           <div class="avatar">👩‍🔬</div>
           <h4>Equipe Técnica</h4>
-          <p>Estudantes do 2º ano Técnico em Meio Ambiente (IFTO), orientados pela Profa. Dra. Rejane Freitas Benevides</p>
+          <p>Estudantes do 2º ano Técnico em Meio Ambiente (IFTO), orientados pela Profa. Dra. Rejane Freitas Benevides
+          </p>
           <span class="team-card-cta">📷 Ver fotos</span>
         </div>
         <div class="team-card">
           <div class="avatar">💻</div>
           <h4>Equipe de TI</h4>
-          <p>Estudantes do 3º ano Técnico em Informática (IFTO), orientados pela Profa. Dra. Thatiane de Oliveira Rosa</p>
+          <p>Estudantes do 3º ano Técnico em Informática (IFTO), orientados pela Profa. Dra. Thatiane de Oliveira Rosa
+          </p>
         </div>
         <div class="team-card">
           <div class="avatar">🏛️</div>
@@ -485,7 +498,7 @@
           </div>
         </div>
         <p class="footer-desc"><strong>Yporã</strong> (<em>“água limpa”</em>) — transparência e dados abertos sobre a
-        qualidade da água em Paraíso do Tocantins.</p>
+          qualidade da água em Paraíso do Tocantins.</p>
       </div>
       <div class="footer-col">
         <h4>Navegação</h4>
@@ -501,8 +514,24 @@
       </div>
       <div class="footer-col">
         <h4>Contato</h4>
-        <p>📧 nascente@gmail.com</p>
-        <p>📸 @nascentes.to</p>
+        <a href="mailto:nascente@gmail.com" class="footer-contact-link">
+          <svg class="footer-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>nascente@gmail.com</span>
+        </a>
+        <a href="https://www.instagram.com/ypora.to/" target="_blank" rel="noopener noreferrer"
+          class="footer-contact-link">
+          <svg class="footer-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@ypora.to</span>
+        </a>
       </div>
     </div>
     <div class="footer-bottom">
