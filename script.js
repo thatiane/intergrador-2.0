@@ -28,8 +28,9 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 reveals.forEach(el => observer.observe(el));
 
-// Mês selecionado inicialmente (coleta mais recente — usa pcqData e monthNames de dados-pcq.js)
-let currentMonth = "novembro";
+// Mês selecionado inicialmente (pega automaticamente o último mês de monthNames)
+const chavesMesesDisponiveis = typeof monthNames !== "undefined" ? Object.keys(monthNames) : [];
+let currentMonth = chavesMesesDisponiveis[chavesMesesDisponiveis.length - 1] || "novembro";
 
 // Converte string numérica (incluindo "<0,02" ou ">0,02") para número
 function parseNumero(valor) {
@@ -253,17 +254,38 @@ function updatePCQ(point) {
   atualizarTabelaParametros(point, data, mes);
 }
 
-// Selecionar ponto P1, P2, P3...
-document.querySelectorAll(".pcq-card").forEach(card => {
-  card.addEventListener("click", () => {
-    document.querySelectorAll(".pcq-card")
+// 1. Gera automaticamente os cards dos pontos a partir de pcqData (dados-pcq.js)
+const pcqListContainer = document.querySelector(".pcq-list");
+if (pcqListContainer && typeof pcqData !== "undefined") {
+  pcqListContainer.innerHTML = Object.entries(pcqData)
+    .map(([id, info], idx) => `
+      <div class="pcq-card${idx === 0 ? " active" : ""}" data-point="${id}">
+        <div><div class="pcq-id">${info.bairro}</div></div>
+        <div class="pcq-status good"></div>
+      </div>
+    `)
+    .join("");
+
+  const tituloPontos = document.querySelector(".pcq-list-block h3");
+  if (tituloPontos) {
+    tituloPontos.textContent = `Pontos de Coleta (${Object.keys(pcqData).length})`;
+  }
+}
+
+// 2. Selecionar ponto P1, P2, P3... (delegação de eventos no container)
+if (pcqListContainer) {
+  pcqListContainer.addEventListener("click", (event) => {
+    const card = event.target.closest(".pcq-card");
+    if (!card) return;
+
+    pcqListContainer.querySelectorAll(".pcq-card")
       .forEach(c => c.classList.remove("active"));
 
     card.classList.add("active");
     const point = card.dataset.point;
     updatePCQ(point);
   });
-});
+}
 
 // Cor da bolinha de cada ponto conforme o mês selecionado
 // verde = potável, laranja = fora do padrão, cinza = sem dados/sem água/sem coleta
@@ -293,9 +315,15 @@ function atualizarBolinhas() {
   });
 }
 
-// Marca o mês escolhido no botão e na lista
+// 3. Gera automaticamente os botões de meses e configura o seletor
 const monthButton = document.getElementById("monthButton");
 const monthOptions = document.getElementById("monthOptions");
+
+if (monthOptions && typeof monthNames !== "undefined") {
+  monthOptions.innerHTML = Object.entries(monthNames)
+    .map(([chave, rotulo]) => `<button type="button" data-month="${chave}">${rotulo}</button>`)
+    .join("");
+}
 
 function marcarMesSelecionado() {
   if (!monthButton || !monthOptions) return;
@@ -310,20 +338,21 @@ if (monthButton && monthOptions) {
     monthOptions.classList.toggle("show");
   });
 
-  monthOptions.querySelectorAll("button").forEach(button => {
-    button.addEventListener("click", event => {
-      event.stopPropagation();
-      currentMonth = button.dataset.month;
+  monthOptions.addEventListener("click", event => {
+    const button = event.target.closest("button[data-month]");
+    if (!button) return;
 
-      marcarMesSelecionado();
-      atualizarBolinhas();
-      monthOptions.classList.remove("show");
+    event.stopPropagation();
+    currentMonth = button.dataset.month;
 
-      const activeCard = document.querySelector(".pcq-card.active");
-      if (activeCard) {
-        updatePCQ(activeCard.dataset.point);
-      }
-    });
+    marcarMesSelecionado();
+    atualizarBolinhas();
+    monthOptions.classList.remove("show");
+
+    const activeCard = document.querySelector(".pcq-card.active");
+    if (activeCard) {
+      updatePCQ(activeCard.dataset.point);
+    }
   });
 
   document.addEventListener("click", () => {
@@ -331,8 +360,9 @@ if (monthButton && monthOptions) {
   });
 }
 
-// Começa mostrando P1
-updatePCQ("P1");
+// Começa mostrando o primeiro ponto cadastrado
+const primeiroPonto = typeof pcqData !== "undefined" ? (Object.keys(pcqData)[0] || "P1") : "P1";
+updatePCQ(primeiroPonto);
 marcarMesSelecionado();
 atualizarBolinhas();
 
@@ -372,10 +402,12 @@ if (navUser) {
   }
 }
 
-// Atualiza o cartão inicial com as médias da coleta mais recente (Novembro/2026)
+// Atualiza o cartão inicial com as médias da coleta mais recente
 function atualizarResumoInicial() {
   const pontos = Object.values(pcqData);
-  const mes = "novembro";
+  const chavesMeses = Object.keys(monthNames);
+  const mes = chavesMeses[chavesMeses.length - 1];
+  const rotuloMes = monthNames[mes] || "";
 
   function calcularMedia(parametro) {
     const valores = pontos
@@ -406,8 +438,8 @@ function atualizarResumoInicial() {
   document.getElementById("homeTurbidity").textContent = calcularMedia("turbidez");
   document.getElementById("homeChlorine").textContent = calcularMedia("cloro");
   document.getElementById("homeFluoride").textContent = calcularMedia("fluoreto");
-  document.getElementById("homeQualityStatus").textContent = "Média geral · Novembro/2026";
-  document.getElementById("homeLastUpdate").textContent = "Novembro/2026";
+  document.getElementById("homeQualityStatus").textContent = `Média geral · ${rotuloMes}`;
+  document.getElementById("homeLastUpdate").textContent = rotuloMes;
 }
 
 atualizarResumoInicial();

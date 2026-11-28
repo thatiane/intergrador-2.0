@@ -1,6 +1,6 @@
 // ============================================================
 // DADOS DE MONITORAMENTO (PCQ) - YPORÃ
-// Atualize apenas este arquivo quando houver novas coletas.
+// Gerado automaticamente em: 28/11/2026 17:25
 // ============================================================
 
 const monthNames = {
@@ -304,7 +304,7 @@ const pcqData = {
     bairro: "Parque das Águas",
     tipo: "Comercial",
     endereco: "Av. Beira Lago, Parque das Águas",
-    coordenadas: `10°11'09.1"S 48°53'15.9"W`,
+    coordenadas: `°11'09.1"S 4108°53'15.9"W`,
     junho: {
       ph: "7,11",
       cor: "0",
@@ -511,7 +511,7 @@ const pcqData = {
   P11: {
     bairro: "Parque dos Buritis",
     tipo: "Residencial",
-    endereco: "Rua 10 (Casa de esquina com a Assembleia de Deus)",
+    endereco: "Rua 10 (Casa de esquina com a Assembléia de Deus)",
     coordenadas: `10°09'39.54"S 48°52'23.39"W`,
     junho: {
       ph: "7,34",
@@ -553,7 +553,7 @@ const pcqData = {
       ph: "7,23",
       cor: "0",
       turbidez: "1,56",
-      fluoreto: "0,915",
+      fluoreto: "0,92",
       cloro: "0,07",
       coliformesTotais: "2",
       coliformesTermotolerantes: "Ausente"
@@ -605,7 +605,7 @@ const pcqData = {
       ph: "7,86",
       cor: "0",
       turbidez: "1,62",
-      fluoreto: "0,315",
+      fluoreto: "0,32",
       cloro: "1,32",
       coliformesTotais: "Ausente",
       coliformesTermotolerantes: "Ausente"
@@ -616,7 +616,7 @@ const pcqData = {
     bairro: "Serrano I",
     tipo: "Residencial",
     endereco: "Rua Hugo de Carvalho Ramos, n. 225",
-    coordenadas: `10°10'03.9"S 48°52'14.0"W`,
+    coordenadas: `10°10'03.9"S/ 48°52'14.0"W`,
     junho: {
       ph: "7,65",
       cor: "0",
@@ -627,7 +627,7 @@ const pcqData = {
       coliformesTermotolerantes: "Ausente"
     },
     agosto: {
-      ph: "7,7",
+      ph: "7,70",
       cor: "0",
       turbidez: "1,53",
       fluoreto: "0,495",
@@ -657,7 +657,7 @@ const pcqData = {
       ph: "7,83",
       cor: "0",
       turbidez: "3,05",
-      fluoreto: "0,985",
+      fluoreto: "0,99",
       cloro: "0,12",
       coliformesTotais: "3,1",
       coliformesTermotolerantes: "Ausente"
@@ -668,7 +668,7 @@ const pcqData = {
     bairro: "Novo Jardim Paulista",
     tipo: "Residencial",
     endereco: "Rua 07, Qd. 39, S/N",
-    coordenadas: `10°09'17.0"S 48°54'21.4"W`,
+    coordenadas: `10°09'17.0"S/ 48°54'21.4"W`,
     junho: {
       ph: "7,57",
       cor: "0",
@@ -682,13 +682,13 @@ const pcqData = {
       ph: "7,38",
       cor: "0",
       turbidez: "1,43",
-      fluoreto: "0,2",
+      fluoreto: "0,20",
       cloro: "0,945",
       coliformesTotais: "Ausente",
       coliformesTermotolerantes: "Ausente"
     },
     setembro: {
-      ph: "7,5",
+      ph: "7,50",
       cor: "0",
       turbidez: "1,05",
       fluoreto: "0,03",
@@ -699,7 +699,7 @@ const pcqData = {
     outubro: {
       ph: "7,38",
       cor: "0",
-      turbidez: "2,5",
+      turbidez: "2,50",
       fluoreto: "0,28",
       cloro: "0,68",
       coliformesTotais: "Ausente",
@@ -720,7 +720,7 @@ const pcqData = {
     bairro: "Centro",
     tipo: "Comercial",
     endereco: "Rua Tupinambas, n. 603 (Em frente a Pedal Ciclo)",
-    coordenadas: `10°10'16.4"S 48°53'08.4"W`,
+    coordenadas: `10°10'16.4"S/ 48°53'08.4"W`,
     junho: {
       ph: "7,05",
       cor: "0",
@@ -749,7 +749,7 @@ const pcqData = {
       coliformesTermotolerantes: "Ausente"
     },
     outubro: {
-      ph: "7,4",
+      ph: "7,40",
       cor: "0",
       turbidez: "3,01",
       fluoreto: "0,84",
@@ -760,8 +760,8 @@ const pcqData = {
     novembro: {
       ph: "6,81",
       cor: "0",
-      turbidez: "1,8",
-      fluoreto: "0,375",
+      turbidez: "1,80",
+      fluoreto: "0,38",
       cloro: "0,53",
       coliformesTotais: "1",
       coliformesTermotolerantes: "Ausente"
@@ -772,7 +772,7 @@ const pcqData = {
     bairro: "Oeste",
     tipo: "Comercial",
     endereco: "Bernardinho Maciel (próx. ao Supermercado econômico)",
-    coordenadas: `10°10'45.4"S 48°53'54.2"W`,
+    coordenadas: `10°10'45.4"S/ 48°53'54.2"W`,
     junho: {
       ph: "6,92",
       cor: "0",
@@ -786,7 +786,7 @@ const pcqData = {
       ph: "7,28",
       cor: "0",
       turbidez: "1,71",
-      fluoreto: "0,505",
+      fluoreto: "1",
       cloro: "0,675",
       coliformesTotais: "Ausente",
       coliformesTermotolerantes: "Ausente"
@@ -796,7 +796,7 @@ const pcqData = {
       cor: "0",
       turbidez: "2,02",
       fluoreto: "0,25",
-      cloro: "0,3",
+      cloro: "0,30",
       coliformesTotais: "1",
       coliformesTermotolerantes: "Ausente"
     },
@@ -814,7 +814,7 @@ const pcqData = {
       cor: "0",
       turbidez: "2,09",
       fluoreto: "0,79",
-      cloro: "0,365",
+      cloro: "0,37",
       coliformesTotais: "2",
       coliformesTermotolerantes: "Ausente"
     }
@@ -824,7 +824,7 @@ const pcqData = {
     bairro: "Serrano II",
     tipo: "Residencial",
     endereco: "Avenida João XIII",
-    coordenadas: `10°10'45.40"S 48°52'23.16"W`,
+    coordenadas: `10°10'45.40"S/ 48°52'23.16"W`,
     junho: {
       semColeta: true
     },
@@ -838,7 +838,7 @@ const pcqData = {
       ph: "7,5",
       cor: "0",
       turbidez: "2,68",
-      fluoreto: "0,6",
+      fluoreto: "0,60",
       cloro: "1,25",
       coliformesTotais: "Ausente",
       coliformesTermotolerantes: "Ausente"
@@ -846,7 +846,7 @@ const pcqData = {
     novembro: {
       ph: "7,27",
       cor: "0",
-      turbidez: "1,8",
+      turbidez: "1,80",
       fluoreto: "0,88",
       cloro: "0,19",
       coliformesTotais: "Ausente",
