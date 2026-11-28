@@ -4,7 +4,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     const target = document.querySelector(this.getAttribute('href'));
     if (target) {
       e.preventDefault();
-      const headerH = document.getElementById('header').offsetHeight;
+      const header = document.getElementById('header');
+      const headerH = header ? header.offsetHeight : 0;
       const top = target.getBoundingClientRect().top + window.scrollY - headerH;
       window.scrollTo({ top, behavior: 'smooth' });
     }
@@ -13,7 +14,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Header shadow on scroll
 window.addEventListener('scroll', () => {
-  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
+  const header = document.getElementById('header');
+  if (header) {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }
 });
 
 // Reveal animation on scroll
@@ -88,7 +92,8 @@ const imagensPCQ = {
 
 // Converte coordenadas no formato 10°11'48.13"S 48°54'32.24"W para decimal
 function dmsParaDecimal(coordenadas) {
-  const partes = [...coordenadas.matchAll(/(\d+)°(\d+)'([\d.]+)"\s*([NSEW])/g)];
+  if (!coordenadas) return null;
+  const partes = [...String(coordenadas).matchAll(/(\d+)°(\d+)'([\d.]+)"\s*([NSEW])/g)];
   if (partes.length !== 2) return null;
 
   const [lat, lng] = partes.map(([, graus, min, seg, dir]) => {
@@ -109,7 +114,7 @@ function mostrarNoMapa(point, data) {
   if (mapa.src !== src) mapa.src = src;
 
   const label = document.getElementById("pcqMapLabel");
-  if (label) label.textContent = `${point} · ${data.bairro}`;
+  if (label) label.textContent = data.bairro;
 }
 
 // Parâmetros da tabela "Padrões de Qualidade da Água"
@@ -185,29 +190,36 @@ function atualizarTabelaParametros(point, data, mes) {
     corpo.appendChild(linha);
   });
 
-  document.getElementById("paramsPoint").textContent = `${point} · ${data.bairro}`;
+  const elPoint = document.getElementById("paramsPoint");
+  if (elPoint) elPoint.textContent = data.bairro;
 
   const pill = document.getElementById("paramsQuality");
   const nota = document.getElementById("paramsNote");
 
   if (isSemAgua) {
-    pill.textContent = "Sem água";
-    pill.classList.remove("bad");
+    if (pill) {
+      pill.textContent = "Sem água";
+      pill.classList.remove("bad");
+    }
     if (nota) {
       nota.textContent = "Observação: Ponto sem água no dia da coleta.";
       nota.hidden = false;
     }
   } else if (isSemColeta) {
-    pill.textContent = "Sem coleta";
-    pill.classList.remove("bad");
+    if (pill) {
+      pill.textContent = "Sem coleta";
+      pill.classList.remove("bad");
+    }
     if (nota) {
       nota.textContent = "Observação: Sem coleta neste mês.";
       nota.hidden = false;
     }
   } else {
     const qualidade = Object.keys(mes).length ? verificarQualidade(mes) : "Sem dados";
-    pill.textContent = qualidade;
-    pill.classList.toggle("bad", qualidade === "Fora do padrão");
+    if (pill) {
+      pill.textContent = qualidade;
+      pill.classList.toggle("bad", qualidade === "Fora do padrão");
+    }
     if (nota) {
       nota.textContent = "";
       nota.hidden = true;
@@ -219,6 +231,7 @@ function atualizarTabelaParametros(point, data, mes) {
 
 // Atualiza as informações do ponto
 function updatePCQ(point) {
+  if (typeof pcqData === "undefined") return;
   const data = pcqData[point];
   const pcqImage = document.getElementById("pcqImage");
 
@@ -228,7 +241,7 @@ function updatePCQ(point) {
 
     if (imagemDoPonto) {
       pcqImage.src = imagemDoPonto;
-      pcqImage.alt = `Foto do local ${point}`;
+      pcqImage.alt = `Foto do local ${data?.bairro || ''}`;
       pcqImage.style.display = "block";
       if (linhaImagem) linhaImagem.style.display = "";
     } else {
@@ -245,11 +258,15 @@ function updatePCQ(point) {
 
   const mes = data[currentMonth] || {};
 
-  document.getElementById("pcqTitle").textContent = data.bairro;
-  document.getElementById("pcqCode").textContent = point;
-  document.getElementById("pcqType").textContent = data.tipo;
-  document.getElementById("pcqAddress").textContent = data.endereco;
-  document.getElementById("pcqCoordinates").textContent = data.coordenadas;
+  const elTitle = document.getElementById("pcqTitle");
+  const elType = document.getElementById("pcqType");
+  const elAddress = document.getElementById("pcqAddress");
+  const elCoords = document.getElementById("pcqCoordinates");
+
+  if (elTitle) elTitle.textContent = data.bairro;
+  if (elType) elType.textContent = data.tipo;
+  if (elAddress) elAddress.textContent = data.endereco;
+  if (elCoords) elCoords.textContent = data.coordenadas;
 
   atualizarTabelaParametros(point, data, mes);
 }
@@ -288,8 +305,8 @@ if (pcqListContainer) {
 }
 
 // Cor da bolinha de cada ponto conforme o mês selecionado
-// verde = potável, laranja = fora do padrão, cinza = sem dados/sem água/sem coleta
 function atualizarBolinhas() {
+  if (typeof pcqData === "undefined") return;
   document.querySelectorAll(".pcq-card").forEach(card => {
     const point = card.dataset.point;
     const mes = (pcqData[point] || {})[currentMonth];
@@ -326,8 +343,10 @@ if (monthOptions && typeof monthNames !== "undefined") {
 }
 
 function marcarMesSelecionado() {
-  if (!monthButton || !monthOptions) return;
-  monthButton.textContent = monthNames[currentMonth] + " ▾";
+  if (!monthButton || !monthOptions || typeof monthNames === "undefined") return;
+  if (monthNames[currentMonth]) {
+    monthButton.textContent = monthNames[currentMonth] + " ▾";
+  }
   monthOptions.querySelectorAll("button").forEach(b =>
     b.classList.toggle("selected", b.dataset.month === currentMonth));
 }
@@ -402,16 +421,40 @@ if (navUser) {
   }
 }
 
-// Atualiza o cartão inicial com as médias da coleta mais recente
+// Atualiza o cartão inicial com o resumo de conformidade e médias da coleta mais recente
 function atualizarResumoInicial() {
-  const pontos = Object.values(pcqData);
+  if (typeof pcqData === "undefined" || typeof monthNames === "undefined") return;
+
+  const entradas = Object.entries(pcqData);
   const chavesMeses = Object.keys(monthNames);
   const mes = chavesMeses[chavesMeses.length - 1];
   const rotuloMes = monthNames[mes] || "";
 
+  let analisados = 0;
+  let conformes = 0;
+  let foraPadrao = 0;
+  const pontosSemAgua = [];
+
+  entradas.forEach(([id, ponto]) => {
+    const dadosMes = ponto[mes];
+    if (!dadosMes || dadosMes.semColeta) return;
+
+    if (dadosMes.semAgua) {
+      pontosSemAgua.push(ponto.bairro || id);
+      return;
+    }
+
+    analisados += 1;
+    if (verificarQualidade(dadosMes) === "Potável") {
+      conformes += 1;
+    } else {
+      foraPadrao += 1;
+    }
+  });
+
   function calcularMedia(parametro) {
-    const valores = pontos
-      .map(ponto => {
+    const valores = entradas
+      .map(([, ponto]) => {
         const dadosMes = ponto[mes];
         if (!dadosMes || dadosMes.semAgua || dadosMes.semColeta) return NaN;
 
@@ -434,12 +477,34 @@ function atualizarResumoInicial() {
     });
   }
 
-  document.getElementById("homePh").textContent = calcularMedia("ph");
-  document.getElementById("homeTurbidity").textContent = calcularMedia("turbidez");
-  document.getElementById("homeChlorine").textContent = calcularMedia("cloro");
-  document.getElementById("homeFluoride").textContent = calcularMedia("fluoreto");
-  document.getElementById("homeQualityStatus").textContent = `Média geral · ${rotuloMes}`;
-  document.getElementById("homeLastUpdate").textContent = rotuloMes;
+  const elTotal = document.getElementById("homeTotalPoints");
+  const elAnalisados = document.getElementById("homeAnalyzedCount");
+  const elNoWater = document.getElementById("homeNoWaterHint");
+  const elConformes = document.getElementById("homeCompliantCount");
+  const elFora = document.getElementById("homeNonCompliantCount");
+  const elPh = document.getElementById("homePh");
+  const elTurbidity = document.getElementById("homeTurbidity");
+  const elChlorine = document.getElementById("homeChlorine");
+  const elFluoride = document.getElementById("homeFluoride");
+  const elStatus = document.getElementById("homeQualityStatus");
+  const elLastUpdate = document.getElementById("homeLastUpdate");
+
+  if (elTotal) elTotal.textContent = `${entradas.length} PCQs monitorados`;
+  if (elAnalisados) elAnalisados.textContent = String(analisados);
+  if (elConformes) elConformes.textContent = String(conformes);
+  if (elFora) elFora.textContent = String(foraPadrao);
+  if (elNoWater) {
+    elNoWater.textContent = pontosSemAgua.length > 0
+      ? `${pontosSemAgua.length} sem água (${pontosSemAgua.join(", ")})`
+      : "100% coletados";
+  }
+
+  if (elPh) elPh.textContent = calcularMedia("ph");
+  if (elTurbidity) elTurbidity.textContent = calcularMedia("turbidez");
+  if (elChlorine) elChlorine.textContent = calcularMedia("cloro");
+  if (elFluoride) elFluoride.textContent = calcularMedia("fluoreto");
+  if (elStatus) elStatus.textContent = `Resumo · ${rotuloMes}`;
+  if (elLastUpdate) elLastUpdate.textContent = rotuloMes;
 }
 
 atualizarResumoInicial();
@@ -476,40 +541,55 @@ document.addEventListener('keydown', (event) => {
 
 // Galeria de fotos das amostras
 const samplesGrid = document.getElementById('samplesGrid');
-const samplePoints = Object.keys(imagensPCQ);
+const samplePoints = typeof imagensPCQ !== 'undefined' ? Object.keys(imagensPCQ) : [];
 let currentSample = 0;
 
-if (samplesGrid) {
+if (samplesGrid && typeof pcqData !== 'undefined') {
   samplePoints.forEach((point, index) => {
     const data = pcqData[point] || {};
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = 'sample-card';
+    card.className = 'sample-card reveal';
     card.innerHTML = `
-      <div class="sample-img"><img src="${imagensPCQ[point]}" alt="Amostra de água do ponto ${point}" loading="lazy"></div>
+      <div class="sample-img">
+        <img src="${imagensPCQ[point]}" alt="Amostra de água do setor ${data.bairro || ''}" loading="lazy">
+      </div>
       <div class="sample-body">
-        <span class="sample-code">${point}</span>
         <h3>${data.bairro || ''}</h3>
         <span class="sample-type">${data.tipo || ''}</span>
       </div>
     `;
     card.addEventListener('click', () => openSample(index));
     samplesGrid.appendChild(card);
+
+    if (typeof observer !== 'undefined') {
+      observer.observe(card);
+    }
+    requestAnimationFrame(() => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        card.classList.add('visible');
+      }
+    });
   });
 }
 
 function showSample(index) {
+  if (!samplePoints.length || typeof pcqData === 'undefined') return;
   currentSample = (index + samplePoints.length) % samplePoints.length;
   const point = samplePoints[currentSample];
   const data = pcqData[point] || {};
   const img = document.getElementById('sampleModalImg');
-  img.src = imagensPCQ[point];
-  img.alt = `Amostra de água do ponto ${point}`;
-  document.getElementById('sampleModalTitle').textContent = `${point} · ${data.bairro || ''}`;
-  document.getElementById('sampleModalInfo').textContent =
-    [data.tipo, data.endereco].filter(Boolean).join(' · ');
-  document.getElementById('sampleModalCount').textContent =
-    `${currentSample + 1} de ${samplePoints.length}`;
+  if (img) {
+    img.src = imagensPCQ[point];
+    img.alt = `Amostra de água do setor ${data.bairro || ''}`;
+  }
+  const titleEl = document.getElementById('sampleModalTitle');
+  const infoEl = document.getElementById('sampleModalInfo');
+  const countEl = document.getElementById('sampleModalCount');
+  if (titleEl) titleEl.textContent = data.bairro || '';
+  if (infoEl) infoEl.textContent = [data.tipo, data.endereco].filter(Boolean).join(' · ');
+  if (countEl) countEl.textContent = `${currentSample + 1} de ${samplePoints.length}`;
 }
 
 function openSample(index) {
@@ -533,9 +613,13 @@ document.getElementById('sampleShowData')?.addEventListener('click', () => {
   const card = [...document.querySelectorAll('.pcq-card')]
     .find(c => c.dataset.point === point);
   if (card) card.click();
-  const headerH = document.getElementById('header').offsetHeight;
-  const top = document.getElementById('mapa').getBoundingClientRect().top + window.scrollY - headerH;
-  window.scrollTo({ top, behavior: 'smooth' });
+  const header = document.getElementById('header');
+  const headerH = header ? header.offsetHeight : 0;
+  const mapaSec = document.getElementById('mapa');
+  if (mapaSec) {
+    const top = mapaSec.getBoundingClientRect().top + window.scrollY - headerH;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
 });
 
 function sincronizarAlturaMapaTabela() {

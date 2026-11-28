@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -45,6 +45,10 @@
         <div class="hero-tag">Monitoramento Mensal · 17 PCQs</div>
         <h1>Bem-vindo ao <em>Yporã!</em></h1>
         <div class="hero-text">
+          <p>Yporã vem do tupi — <em>y</em> (água) + <em>porã</em> (bonita, boa) — e significa
+            “água limpa”. É a iniciativa que dá visibilidade e transparência ao monitoramento da
+            qualidade da água em Paraíso do Tocantins.
+          </p>
           <p>Aqui você acompanha os resultados do projeto de extensão "Água boa é um Paraíso", uma iniciativa conduzida
             pelos estudantes do curso Técnico em Meio Ambiente. O projeto tem como finalidade monitorar a qualidade da
             água distribuída à população paraisense.</p>
@@ -62,15 +66,35 @@
         <div class="water-card">
           <div class="card-header-row">
             <h3>Qualidade Atual da Água</h3>
-            <span class="badge-good" id="homeQualityStatus">Média geral · Novembro/2026</span>
+            <span class="badge-good" id="homeQualityStatus">Resumo · Novembro/2026</span>
           </div>
 
           <div class="quality-circle">
-            <span>17</span>
+            <span id="homeTotalPointsNum">17</span>
             <small>PCQs monitorados</small>
           </div>
 
-          <p class="card-subtitle">Resultados médios de todos os pontos analisados no mês:</p>
+          <p class="card-subtitle">Panorama da coleta mais recente:</p>
+
+          <div class="hero-compliance-grid">
+            <div class="compliance-box">
+              <span class="compliance-label">Pontos analisados</span>
+              <strong class="compliance-value" id="homeAnalyzedCount">15</strong>
+
+            </div>
+            <div class="compliance-box ok">
+              <span class="compliance-label">Em conformidade</span>
+              <strong class="compliance-value" id="homeCompliantCount">4</strong>
+
+            </div>
+            <div class="compliance-box warn">
+              <span class="compliance-label">Fora do padrão</span>
+              <strong class="compliance-value" id="homeNonCompliantCount">11</strong>
+
+            </div>
+          </div>
+
+          <p class="card-subtitle">Médias dos pontos analisados no mês:</p>
 
           <div class="params-grid">
             <div class="param-item">
@@ -90,10 +114,7 @@
               <div class="value"><span id="homeFluoride">—</span> <span class="unit">mg/L</span></div>
             </div>
           </div>
-
-          <p class="last-update">🕐 Última coleta: <span id="homeLastUpdate">Novembro/2026</span></p>
         </div>
-
       </div>
     </div>
     <div class="wave-top">
@@ -108,19 +129,19 @@
     <div class="stats-inner">
       <div class="stat-item reveal">
         <div class="stat-num">17</div>
-        <div class="stat-label">Pontos da Rede Urbana</div>
+        <div class="stat-label">Pontos de coleta</div>
       </div>
       <div class="stat-item reveal">
         <div class="stat-num">Mensal</div>
-        <div class="stat-label">Periodicidade das Análises</div>
+        <div class="stat-label">Periodicidade das análises</div>
       </div>
       <div class="stat-item reveal">
         <div class="stat-num">7</div>
-        <div class="stat-label">Parâmetros de Potabilidade</div>
+        <div class="stat-label">Parâmetros de potabilidade</div>
       </div>
       <div class="stat-item reveal">
         <div class="stat-num">100%</div>
-        <div class="stat-label">Dados Abertos à População</div>
+        <div class="stat-label">Dados abertos à população</div>
       </div>
     </div>
   </div>
@@ -139,7 +160,6 @@
         <p>Resultados do ponto selecionado comparados com os valores máximos permitidos pela Portaria GM/MS nº 888/2021.
         </p>
         <div class="params-context">
-          <span id="paramsPoint">Paraíso dos Ipês</span>
           <div class="month-selector">
             <span class="month-label">Mês da coleta:</span>
             <button type="button" id="monthButton">Novembro/2026 ▾</button>
@@ -151,7 +171,8 @@
               <button type="button" data-month="novembro">Novembro/2026</button>
             </div>
           </div>
-          <span id="paramsQuality" class="quality-pill">A definir</span>
+          <span class="context-item"><strong class="context-label">Setor:</strong> <span id="paramsPoint">Novo Jardim Paulista</span></span>
+          <span class="context-item"><strong class="context-label">Situação:</strong> <span id="paramsQuality" class="quality-pill">A definir</span></span>
         </div>
       </div>
       <div class="map-layout reveal">
@@ -316,11 +337,6 @@
             <h4 id="pcqTitle">Paraíso dos Ipês</h4>
 
             <div class="info-row">
-              <span class="k">Código</span>
-              <span class="v" id="pcqCode">P1</span>
-            </div>
-
-            <div class="info-row">
               <span class="k">Tipo de ponto</span>
               <span class="v" id="pcqType">Residencial</span>
             </div>
@@ -357,7 +373,7 @@
         <p class="section-sub">Veja as amostras de água coletadas em cada ponto de coleta (PCQ) de Paraíso do Tocantins.
           Clique em uma foto para ampliar.</p>
       </div>
-      <div class="samples-grid reveal" id="samplesGrid"></div>
+      <div class="samples-grid" id="samplesGrid"></div>
     </div>
   </section>
 
@@ -422,23 +438,26 @@
     <div class="section-inner">
       <div class="reveal">
         <span class="section-tag">ℹ️ O Projeto</span>
-        <h2 class="section-title">Sobre o Yporã</h2>
-        <p class="section-sub">O Yporã é uma iniciativa de transparência e conscientização sobre a qualidade da água em
-          Paraíso do Tocantins. Nosso objetivo é aproximar a população dos dados reais de monitoramento, promovendo
-          confiança e educação ambiental.</p>
+        <h2 class="section-title">Equipe, orientação e parcerias</h2>
+        <p class="section-sub">As atividades são desenvolvidas no <i>campus</i> Paraíso do Tocantins do Instituto Federal do Tocantins (IFTO), reunindo
+          estudantes dos cursos técnicos integrados ao ensino médio: o <strong>2º ano de Meio Ambiente</strong> atua nas
+          análises da água no âmbito do projeto de extensão <em>“Água boa é um Paraíso”</em>, sob orientação da
+          <strong>Profa. Dra. Rejane Freitas Benevides</strong>, e o <strong>3º ano de Informática</strong> atua no
+          desenvolvimento do <strong>Yporã</strong>, sob orientação da <strong>Profa. Dra. Thatiane de Oliveira
+          Rosa</strong>.</p>
       </div>
       <div class="team-grid reveal">
         <div class="team-card team-card-clickable" role="button" tabindex="0" onclick="openModal('modal-tecnica')"
           onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openModal('modal-tecnica'); }">
           <div class="avatar">👩‍🔬</div>
           <h4>Equipe Técnica</h4>
-          <p>Responsável pelo monitoramento e análise dos PCQs</p>
+          <p>Estudantes do 2º ano Técnico em Meio Ambiente (IFTO), orientados pela Profa. Dra. Rejane Freitas Benevides</p>
           <span class="team-card-cta">📷 Ver fotos</span>
         </div>
         <div class="team-card">
           <div class="avatar">💻</div>
           <h4>Equipe de TI</h4>
-          <p>Desenvolvimento e manutenção da plataforma digital</p>
+          <p>Estudantes do 3º ano Técnico em Informática (IFTO), orientados pela Profa. Dra. Thatiane de Oliveira Rosa</p>
         </div>
         <div class="team-card">
           <div class="avatar">🏛️</div>
@@ -465,9 +484,8 @@
             <span>Paraíso do Tocantins</span>
           </div>
         </div>
-        <p class="footer-desc"><strong>Yporã</strong> vem do tupi — <em>y</em> (água) + <em>porã</em> (bonita, boa) — e
-          significa <strong>“água limpa”</strong>. É esse o nosso objetivo: monitorar a qualidade da água de Paraíso do
-          Tocantins com transparência, ciência e conscientização.</p>
+        <p class="footer-desc"><strong>Yporã</strong> (<em>“água limpa”</em>) — transparência e dados abertos sobre a
+        qualidade da água em Paraíso do Tocantins.</p>
       </div>
       <div class="footer-col">
         <h4>Navegação</h4>

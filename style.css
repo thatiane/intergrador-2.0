@@ -1207,29 +1207,60 @@ tbody td:first-child {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  justify-content: flex-start;
+  gap: 10px 20px;
+  margin-top: 12px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--gray-300);
 }
 
-.params-context span {
-  font-size: 12px;
+.params-context .context-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 13.5px;
+  color: var(--gray-600);
+}
+
+.params-context .context-label {
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 100px;
-  background: white;
+  color: var(--gray-600);
+}
+
+#paramsPoint {
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--blue-deep);
-  box-shadow: var(--shadow);
 }
 
 .params-context .quality-pill {
-  background: rgba(23, 165, 137, 0.12);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: rgba(23, 165, 137, 0.14);
   color: var(--teal);
+  border: 1px solid rgba(23, 165, 137, 0.28);
   box-shadow: none;
 }
 
 .params-context .quality-pill.bad {
   background: rgba(192, 57, 43, 0.12);
   color: #C0392B;
+  border-color: rgba(192, 57, 43, 0.25);
 }
 
 .status-data {
@@ -1402,7 +1433,10 @@ tbody td:first-child {
   color: rgba(255, 255, 255, 0.7);
 }
 
-.about-section .section-sub { color: rgba(255,255,255,0.85); max-width: min(100%, 78ch); }
+.about-section .section-sub {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: min(100%, 96ch);
+}
 
 .team-grid {
   display: grid;
@@ -2040,7 +2074,7 @@ footer {
 .params-context .month-selector {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .params-context .month-options {
@@ -2058,6 +2092,8 @@ footer {
   background: none;
   box-shadow: none;
   padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--gray-600);
 }
 
@@ -2069,14 +2105,15 @@ footer {
 
 #monthButton {
   background: var(--blue-main);
-  color: white;
+  color: var(--white);
   border: none;
   border-radius: 100px;
   padding: 5px 14px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   font-family: var(--font-body);
+  transition: background 0.2s;
 }
 
 #monthButton:hover {
@@ -2384,6 +2421,75 @@ footer {
 
 @media (max-width: 600px) {
   .media-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Resumo de conformidade no cartão inicial */
+.hero-compliance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+.compliance-box {
+  background: #f4f8fb;
+  border: 1px solid #dce8f2;
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.compliance-box.ok {
+  background: #eefaf5;
+  border-color: #bfe8d5;
+}
+
+.compliance-box.warn {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.compliance-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.compliance-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0b4f6c;
+  line-height: 1.2;
+}
+
+.compliance-box.ok .compliance-value {
+  color: #0f766e;
+}
+
+.compliance-box.warn .compliance-value {
+  color: #c2410c;
+}
+
+.compliance-hint {
+  font-size: 0.68rem;
+  color: #64748b;
+}
+
+.hero-section-divider {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .hero-compliance-grid {
     grid-template-columns: 1fr;
   }
 }
