@@ -1,715 +1,553 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yporã — Monitoramento da Água · Paraíso do Tocantins</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yporã — Monitoramento da Água · Paraíso do Tocantins</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- ── HEADER ── -->
-<header id="header">
-  <a href="#" class="logo-area">
-    <div class="logo-icon"><img src="img/logo-ypora.png" alt="Logo do projeto Yporã"></div>
-    <div class="logo-text">
-      <strong>Yporã</strong>
-      <span>Paraíso do Tocantins</span>
-    </div>
-  </a>
-  <nav>
-    <a href="#inicio" class="active">Início</a>
-    <a href="#mapa">Mapa PCQs</a>
-    <a href="#amostras">Amostras</a>
-    <a href="#conscientizacao">Conscientização</a>
-    <a href="#sobre">Sobre nós</a>
-    <a href="#dados" class="btn-nav">Ver Dados</a>
-    <div class="nav-user" id="navUser"></div>
-  </nav>
-</header>
-
-<!-- ── HERO ── -->
-<section class="hero" id="inicio">
-  <div class="hero-bg"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="hero-inner">
-    <div class="hero-content">
-      <div class="hero-tag">Monitoramento Ativo · 16 PCQs</div>
-      <h1>A <em>qualidade da água</em> que chega à sua casa</h1>
-      <div class="hero-text">
-        <p>O Yporã busca verificar a qualidade da água dos pontos de coleta de Paraíso do Tocantins. O projeto, feito por alunos do Instituto Federal do Tocantins, foi criado para analisar e registrar dados específicos da água fornecida aos moradores de Paraíso, como pH, cloro livre, fluoreto e outros, baseando-se nos dados fornecidos pelo curso de Meio Ambiente do Instituto Federal para chegar a uma estimativa da qualidade da água fornecida à população pelos pontos de coleta.</p>
-        <p>O projeto também visa conscientizar a população sobre a preservação e os bons meios viáveis para a preservação da água do nosso planeta.</p>
-        <p class="hero-note">⚠️ Importante ressaltar que nem todos os pontos de coleta de Paraíso foram analisados. Se tiver dúvidas sobre quais pontos já estão prontos, consulte as informações do site.</p>
+  <!-- ── HEADER ── -->
+  <header id="header">
+    <a href="#" class="logo-area">
+      <div class="logo-icon"><img src="img/logo-ypora.png" alt="Logo do projeto Yporã"></div>
+      <div class="logo-text">
+        <strong>Yporã</strong>
+        <span>Paraíso do Tocantins</span>
       </div>
-      <div class="hero-actions">
-        <a href="#mapa" class="btn-primary">🗺️ Ver Mapa dos PCQs</a>
-        <a href="#origem" class="btn-secondary">Saiba mais →</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="water-card">
-        <div class="card-header-row">
-         
-<h3>Qualidade Atual</h3>
-<span class="badge-good" id="homeQualityStatus">Dados de setembro</span>
-</div>
-
-<div class="quality-circle">
-  <span>29</span>
-  <small>PCQs monitorados</small>
-</div>
-
-<div class="params-grid">
-  <div class="param-item">
-    <div class="label">pH médio</div>
-    <div class="value" id="homePh">—</div>
-  </div>
-  <div class="param-item">
-    <div class="label">Turbidez média</div>
-    <div class="value"><span id="homeTurbidity">—</span> <span class="unit">NTU</span></div>
-  </div>
-  <div class="param-item">
-    <div class="label">Cloro livre médio</div>
-    <div class="value"><span id="homeChlorine">—</span> <span class="unit">mg/L</span></div>
-  </div>
-  <div class="param-item">
-    <div class="label">Fluoreto médio</div>
-    <div class="value"><span id="homeFluoride">—</span> <span class="unit">mg/L</span></div>
-  </div>
-</div>
-
-<p class="last-update">🕐 Última coleta: <span id="homeLastUpdate">Setembro/2026</span></p>
-</div>
-
-    </div>
-  </div>
-  <div class="wave-top">
-    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#1A4A6B"/>
-    </svg>
-  </div>
-</section>
-
-<!-- ── STATS BAR ── -->
-<div class="stats-bar">
-  <div class="stats-inner">
-    <div class="stat-item reveal">
-      <div class="stat-num">16</div>
-      <div class="stat-label">PCQs Monitorados</div>
-    </div>
-    <div class="stat-item reveal">
-      <div class="stat-num">98%</div>
-      <div class="stat-label">Índice de Conformidade</div>
-    </div>
-    <div class="stat-item reveal">
-      <div class="stat-num">24h</div>
-      <div class="stat-label">Monitoramento Contínuo</div>
-    </div>
-    <div class="stat-item reveal">
-      <div class="stat-num">45k+</div>
-      <div class="stat-label">Habitantes Abastecidos</div>
-    </div>
-  </div>
-</div>
-
-<!-- ── MAP SECTION ── -->
-<section class="map-section" id="mapa">
-  <div class="section-inner">
-    <div class="reveal">
-      <span class="section-tag">📍 Monitoramento</span>
-      <h2 class="section-title">Mapa dos PCQs</h2>
-      <p class="section-sub">Clique em um ponto para ver os dados de qualidade da água coletados naquele local de Paraíso do Tocantins.</p>
-    </div>
-    <div class="map-standards map-standards-head reveal" id="dados">
-      <h3>📊 Padrões de Qualidade da Água</h3>
-      <p>Resultados do ponto selecionado comparados com os valores máximos permitidos pela Portaria GM/MS nº 888/2021.</p>
-      <div class="params-context">
-        <span id="paramsPoint">P1 · Paraíso dos Ipês</span>
-        <div class="month-selector">
-          <span class="month-label">Mês da coleta:</span>
-          <button type="button" id="monthButton">Junho/2026 ▾</button>
-          <div id="monthOptions" class="month-options">
-            <button type="button" data-month="junho">Junho/2026</button>
-            <button type="button" data-month="agosto">Agosto/2026</button>
-            <button type="button" data-month="setembro">Setembro/2026</button>
-          </div>
-        </div>
-        <span id="paramsQuality" class="quality-pill">A definir</span>
-      </div>
-    </div>
-    <div class="map-layout reveal">
-      <div class="map-main">
-        <div class="map-standards">
-          <div class="table-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th>Parâmetro</th>
-            <th>Resultado</th>
-            <th>Unidade</th>
-            <th>VMP (Máximo Permitido)</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="paramsBody"></tbody>
-      </table>
-          </div>
-        </div>
-        <div class="pcq-list-block">
-          <h3>Pontos de Coleta (16)</h3>
-<div class="pcq-list">
-
-  <div class="pcq-card active">
-    <div>
-      <div class="pcq-id">P1</div>
-      <div class="pcq-detail">Paraíso dos Ipês</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P2</div>
-      <div class="pcq-detail">Área Verde</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P3</div>
-      <div class="pcq-detail">Setor Bueno</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P4</div>
-      <div class="pcq-detail">Setor Marista</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P5</div>
-      <div class="pcq-detail">Nova Fronteira</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P6</div>
-      <div class="pcq-detail">Jardim América</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P7</div>
-      <div class="pcq-detail">Parque das Águas</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P8</div>
-      <div class="pcq-detail">Setor Bela Vista</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P9</div>
-      <div class="pcq-detail">Residencial Serra Verde</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P10</div>
-      <div class="pcq-detail">Jardim Limeira</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P11</div>
-      <div class="pcq-detail">Parque dos Buritis</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P12</div>
-      <div class="pcq-detail">Setor Universitário</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P13</div>
-      <div class="pcq-detail">Serrano</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P14</div>
-      <div class="pcq-detail">Novo Jardim Paulista</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P15</div>
-      <div class="pcq-detail">Centro</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-    <div>
-      <div class="pcq-id">P16</div>
-      <div class="pcq-detail">Oeste</div>
-    </div>
-    <div class="pcq-status good"></div>
-  </div>
-
-  <div class="pcq-card">
-  <div>
-    <div class="pcq-id">P17</div>
-    <div class="pcq-detail">Serrano 2</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P18</div>
-    <div class="pcq-detail">Interlagos</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P19</div>
-    <div class="pcq-detail">Centro · Em frente Borboleta</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P20</div>
-    <div class="pcq-detail">Oeste</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P21</div>
-    <div class="pcq-detail">Jardim Paulista · Casa da Ila</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P22</div>
-    <div class="pcq-detail">Jardim Paulista</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P23</div>
-    <div class="pcq-detail">Milena · Casa próx. a Esc. Vereador José Odete</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P24</div>
-    <div class="pcq-detail">Chapadão · Casa próx. ao posto de saúde</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P25</div>
-    <div class="pcq-detail">Setor Sul · Bar do Sr. Francisco</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P26</div>
-    <div class="pcq-detail">Vila Regina · Posto de saúde</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P27</div>
-    <div class="pcq-detail">Santa Clara · Gás e água Paraíso</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P28</div>
-    <div class="pcq-detail">Nova Esperança · Panificadora Pão Império</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-<div class="pcq-card">
-  <div>
-    <div class="pcq-id">P29</div>
-    <div class="pcq-detail">Pouso Alegre · Borracharia do Kiko</div>
-  </div>
-  <div class="pcq-status"></div>
-</div>
-
-</div>
-        </div>
-      </div>
-      <div class="map-sidebar">
-        <div class="map-container" style="position:relative;">
-          <iframe
-            id="pcqMap"
-            src="https://maps.google.com/maps?q=-10.1769,-48.8801&z=13&output=embed"
-            style="width:100%;height:100%;border:none;display:block;"
-            title="Mapa de Paraíso do Tocantins"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen>
-          </iframe>
-          <div style="position:absolute;top:8px;left:8px;background:white;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--blue-deep);box-shadow:0 2px 8px rgba(0,0,0,.15);">
-            📍 <span id="pcqMapLabel">Paraíso do Tocantins – TO</span>
-          </div>
-        </div>
-
-
-  <div class="pcq-info-panel">
-  <h4 id="pcqTitle">P1 · Paraíso dos Ipês</h4>
-
-  <div class="info-row">
-    <span class="k">Código</span>
-    <span class="v" id="pcqCode">P1</span>
-  </div>
-
-  <div class="info-row">
-    <span class="k">Tipo de ponto</span>
-    <span class="v" id="pcqType">Residencial</span>
-  </div>
-
-  <div class="info-row">
-    <span class="k">Endereço</span>
-    <span class="v" id="pcqAddress">Rua 21, n. 201</span>
-  </div>
-
-  <div class="info-row">
-    <span class="k">Coordenadas</span>
-    <span class="v" id="pcqCoordinates">10°11'48.13"S 48°54'32.24"W</span>
-  </div>
-  
-<div class="info-row">
-  <span class="k">Foto do local</span>
-  <img id="pcqImage" src="img/P1 - Paraiso do Ipes.jpeg" alt="Foto do ponto de coleta P1" class="pcq-image">
-</div>
-
-
-</div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── SAMPLES SECTION ── -->
-<section class="samples-section" id="amostras">
-  <div class="section-inner">
-    <div class="reveal">
-      <span class="section-tag">📷 Amostras</span>
-      <h2 class="section-title">Fotos da Água dos Setores</h2>
-      <p class="section-sub">Veja as amostras de água coletadas em cada ponto de coleta (PCQ) de Paraíso do Tocantins. Clique em uma foto para ampliar.</p>
-    </div>
-    <div class="samples-grid reveal" id="samplesGrid"></div>
-  </div>
-</section>
-
-<!-- ── ORIGIN SECTION ── -->
-<section id="origem">
-  <div class="section-inner">
-    <div class="origin-layout">
-      <div class="reveal">
-        <span class="section-tag">💧 Origem</span>
-        <h2 class="section-title">De onde vem a água de Paraíso do Tocantins?</h2>
-        <p class="section-sub">Do Rio do Coco até a torneira: conheça o caminho que a água percorre e os mananciais que abastecem a cidade.</p>
-        <div class="origin-steps">
-          <div class="origin-step">
-            <div class="step-num">1</div>
-            <div class="step-body">
-              <h4>Manancial: o Rio do Coco</h4>
-              <p>O principal manancial da cidade é o Rio do Coco, afluente da margem direita do Rio Araguaia. Suas nascentes ficam na Serra do Estrondo e sua bacia ocupa cerca de 6.670 km², passando por oito municípios, entre eles Paraíso.</p>
-            </div>
-          </div>
-          <div class="origin-step">
-            <div class="step-num">2</div>
-            <div class="step-body">
-              <h4>Captação</h4>
-              <p>A água bruta é retirada da <strong>Barragem do Coco</strong>, responsável por cerca de 88% do abastecimento, com apoio de uma captação flutuante usada nos períodos críticos. O <strong>Córrego Pernada</strong> complementa a vazão, e poços tubulares profundos entram em operação na estiagem.</p>
-            </div>
-          </div>
-          <div class="origin-step">
-            <div class="step-num">3</div>
-            <div class="step-body">
-              <h4>Tratamento na ETA 001</h4>
-              <p>Na Estação de Tratamento de Água, operada pela BRK Ambiental, a água passa por um tratamento convencional:</p>
-              <ul class="origin-chips">
-                <li>Coagulação</li><li>Floculação</li><li>Decantação</li><li>Filtração</li><li>Desinfecção</li><li>Fluoretação</li>
-              </ul>
-            </div>
-          </div>
-          <div class="origin-step">
-            <div class="step-num">4</div>
-            <div class="step-body">
-              <h4>Reservação e distribuição</h4>
-              <p>A água tratada é armazenada em reservatórios com capacidade de cerca de 3.100 m³ e segue pela rede de distribuição até as casas. Segundo o SNIS (2022), cerca de 97% da população tem acesso à rede de água.</p>
-            </div>
-          </div>
-          <div class="origin-step">
-            <div class="step-num">5</div>
-            <div class="step-body">
-              <h4>Monitoramento (PCQ)</h4>
-              <p>Os 16 Pontos de Coleta de Qualidade espalhados pelos setores verificam se a água que chega às torneiras mantém os padrões de potabilidade da Portaria GM/MS nº 888/2021.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="origin-aside reveal">
-        <figure class="origin-visual">
-          <img src="img/origem/barragem-do-coco.webp" alt="Barragem do Coco, principal manancial de Paraíso do Tocantins, com nível baixo durante a estiagem" loading="lazy">
-          <figcaption>
-            <strong>Barragem do Coco</strong>
-            <span>Principal manancial de Paraíso do Tocantins · Foto: Jornal Opção</span>
-          </figcaption>
-        </figure>
-        <div class="origin-facts">
-          <div class="origin-fact"><strong>~88%</strong><span>da água vem da Barragem do Coco</span></div>
-          <div class="origin-fact"><strong>6.670 km²</strong><span>área da bacia do Rio do Coco</span></div>
-          <div class="origin-fact"><strong>~9.700 m³</strong><span>de água produzidos por dia</span></div>
-          <div class="origin-fact"><strong>96,7%</strong><span>da população atendida com água</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="origin-alert reveal">
-      <h4>⚠️ Por que o abastecimento é vulnerável?</h4>
-      <p>A BRK Ambiental já apontava, em relatório de 2019, que as matas ciliares do Rio do Coco estão ameaçadas pela atividade agropecuária e que o manancial fica eutrofizado entre agosto e setembro, com floração de algas. A vazão do Córrego Pernada também cai em setembro e outubro.</p>
-      <p>Em 2026, a estiagem prolongada levou a Barragem do Coco ao <strong>volume morto</strong> em setembro. A cidade passou a ter rodízio de água a partir de 11 de outubro e a prefeitura decretou situação de emergência por 180 dias. Como medidas emergenciais, a BRK ativou poços extras, fez captação complementar no Córrego da Cachorra e na Barragem Pernada e passou a transportar água bruta do Parque das Águas até a ETA.</p>
-    </div>
-
-    <p class="origin-sources">Fontes: Relatório Anual de Qualidade da Água – BRK Ambiental, Paraíso do Tocantins (2019); SNIS 2022, via Instituto Água e Saneamento; estudo de uso da terra na bacia do Rio do Coco (ResearchGate); Conexão Tocantins; Jornal Opção; Gazeta do Cerrado; Jornal do Tocantins (2026).</p>
-  </div>
-</section>
-
-<!-- ── CONSCIENTIZAÇÃO SECTION (vídeos e fotos) ── -->
-<section class="tips-section" id="conscientizacao">
-  <div class="section-inner">
-    <div class="reveal">
-      <span class="section-tag">🎬 Conscientização</span>
-      <h2 class="section-title">Vídeos e Fotos de Conscientização</h2>
-      <p class="section-sub">Assista e compartilhe conteúdos sobre o uso consciente da água e a preservação dos recursos hídricos da nossa região.</p>
-    </div>
-
-    <!-- VÍDEOS: troque VIDEO_ID pelo código do vídeo do YouTube
-         (ex.: https://www.youtube.com/watch?v=abc123 → abc123) -->
-    <h3 class="media-subtitle">🎥 Vídeos</h3>
-    <div class="media-grid">
-      <div class="media-card reveal">
-        <div class="media-frame media-empty">Vídeo em breve</div>
-        <!-- <div class="media-frame"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Vídeo de conscientização" loading="lazy" allowfullscreen></iframe></div> -->
-        <div class="media-body"><h4>Título do vídeo 1</h4></div>
-      </div>
-      <div class="media-card reveal">
-        <div class="media-frame media-empty">Vídeo em breve</div>
-        <div class="media-body"><h4>Título do vídeo 2</h4></div>
-      </div>
-      <div class="media-card reveal">
-        <div class="media-frame media-empty">Vídeo em breve</div>
-        <div class="media-body"><h4>Título do vídeo 3</h4></div>
-      </div>
-    </div>
-
-    <!-- FOTOS: troque o bloco "media-empty" por <img src="img/conscientizacao/arquivo.jpg" alt="descrição"> -->
-    <h3 class="media-subtitle">📷 Fotos</h3>
-    <div class="media-grid">
-      <div class="media-card reveal">
-        <div class="media-frame media-empty">Foto em breve</div>
-        <div class="media-body"><h4>Legenda da foto 1</h4></div>
-      </div>
-      <div class="media-card reveal">
-        <div class="media-frame media-empty">Foto em breve</div>
-        <div class="media-body"><h4>Legenda da foto 2</h4></div>
-      </div>
-      <div class="media-card reveal">
-        <div class="media-frame media-empty">Foto em breve</div>
-        <div class="media-body"><h4>Legenda da foto 3</h4></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── ABOUT SECTION ── -->
-<section class="about-section" id="sobre">
-  <div class="section-inner">
-    <div class="reveal">
-      <span class="section-tag">ℹ️ O Projeto</span>
-      <h2 class="section-title">Sobre o Yporã</h2>
-      <p class="section-sub">O Yporã é uma iniciativa de transparência e conscientização sobre a qualidade da água em Paraíso do Tocantins. Nosso objetivo é aproximar a população dos dados reais de monitoramento, promovendo confiança e educação ambiental.</p>
-    </div>
-    <div class="team-grid reveal">
-      <div class="team-card team-card-clickable" role="button" tabindex="0" onclick="openModal('modal-tecnica')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openModal('modal-tecnica'); }">
-        <div class="avatar">👩‍🔬</div>
-        <h4>Equipe Técnica</h4>
-        <p>Responsável pelo monitoramento e análise dos PCQs</p>
-        <span class="team-card-cta">📷 Ver fotos</span>
-      </div>
-      <div class="team-card">
-        <div class="avatar">💻</div>
-        <h4>Equipe de TI</h4>
-        <p>Desenvolvimento e manutenção da plataforma digital</p>
-      </div>
-      <div class="team-card">
-        <div class="avatar">🏛️</div>
-        <h4>Gestão Municipal</h4>
-        <p>Supervisão e apoio institucional do projeto</p>
-      </div>
-      <div class="team-card">
-        <div class="avatar">🌍</div>
-        <h4>Parceiros</h4>
-        <p>Instituições e organizações colaboradoras</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FOOTER ── -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="logo-area" style="text-decoration:none">
-        <div class="logo-icon"><img src="img/logo-ypora.png" alt="Logo do projeto Yporã"></div>
-        <div class="logo-text">
-          <strong>Yporã</strong>
-          <span>Paraíso do Tocantins</span>
-        </div>
-      </div>
-      <p class="footer-desc"><strong>Yporã</strong> vem do tupi — <em>y</em> (água) + <em>porã</em> (bonita, boa) — e significa <strong>“água limpa”</strong>. É esse o nosso objetivo: monitorar a qualidade da água de Paraíso do Tocantins com transparência, ciência e conscientização.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Navegação</h4>
-      <a href="#inicio">Início</a>
-      <a href="#mapa">Mapa dos PCQs</a>
-      <a href="#amostras">Fotos das Amostras</a>
-      <a href="#origem">Origem da Água</a>
-      <a href="#dados">Dados</a>
-    </div>
-    <div class="footer-col">
-      <h4>Mais</h4>
+    </a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <nav>
+      <a href="#inicio" class="active">Início</a>
+      <a href="#mapa">Mapa PCQs</a>
+      <a href="#amostras">Amostras</a>
       <a href="#conscientizacao">Conscientização</a>
-      <a href="#sobre">Sobre o Projeto</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#dados" class="btn-nav">Ver Dados</a>
+    </nav>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">Monitoramento Mensal · 17 PCQs</div>
+        <h1>Bem-vindo ao <em>Yporã!</em></h1>
+        <div class="hero-text">
+          <p>Aqui você acompanha os resultados do projeto de extensão "Água boa é um Paraíso", uma iniciativa conduzida
+            pelos estudantes do curso Técnico em Meio Ambiente. O projeto tem como finalidade monitorar a qualidade da
+            água distribuída à população paraisense.</p>
+          <p>Desde junho de 2026, analisamos 17 pontos estratégicos da rede de abastecimento público da área urbana para
+            verificar se a água que chega às torneiras atende aos padrões de potabilidade da Portaria nº 888/2021 do
+            Ministério da Saúde. Navegue pelo site e confira, de maneira rápida e objetiva, a qualidade da água do seu
+            setor.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="#mapa" class="btn-primary">🗺️ Ver Mapa dos PCQs</a>
+          <a href="#conscientizacao" class="btn-secondary">Saiba mais →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="water-card">
+          <div class="card-header-row">
+            <h3>Qualidade Atual da Água</h3>
+            <span class="badge-good" id="homeQualityStatus">Média geral · Novembro/2026</span>
+          </div>
+
+          <div class="quality-circle">
+            <span>17</span>
+            <small>PCQs monitorados</small>
+          </div>
+
+          <p class="card-subtitle">Resultados médios de todos os pontos analisados no mês:</p>
+
+          <div class="params-grid">
+            <div class="param-item">
+              <div class="label">pH médio</div>
+              <div class="value" id="homePh">—</div>
+            </div>
+            <div class="param-item">
+              <div class="label">Turbidez média</div>
+              <div class="value"><span id="homeTurbidity">—</span> <span class="unit">NTU</span></div>
+            </div>
+            <div class="param-item">
+              <div class="label">Cloro livre médio</div>
+              <div class="value"><span id="homeChlorine">—</span> <span class="unit">mg/L</span></div>
+            </div>
+            <div class="param-item">
+              <div class="label">Fluoreto médio</div>
+              <div class="value"><span id="homeFluoride">—</span> <span class="unit">mg/L</span></div>
+            </div>
+          </div>
+
+          <p class="last-update">🕐 Última coleta: <span id="homeLastUpdate">Novembro/2026</span></p>
+        </div>
+
+      </div>
     </div>
-    <div class="footer-col">
-      <h4>Contato</h4>
-      <p>📧 nascente@gmail.com</p>
-      <p>📸 @nascentes.to</p>
+    <div class="wave-top">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#1A4A6B" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ── STATS BAR ── -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <div class="stat-num">17</div>
+        <div class="stat-label">Pontos da Rede Urbana</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">Mensal</div>
+        <div class="stat-label">Periodicidade das Análises</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Parâmetros de Potabilidade</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Dados Abertos à População</div>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <span>© 2026 Yporã · Paraíso do Tocantins</span>
-    <span>Direitos Autorais Reservados</span>
-  </div>
-</footer>
+
+  <!-- ── MAP SECTION ── -->
+  <section class="map-section" id="mapa">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-tag">📍 Monitoramento</span>
+        <h2 class="section-title">Mapa dos PCQs</h2>
+        <p class="section-sub">Clique em um ponto para ver os dados de qualidade da água coletados naquele local de
+          Paraíso do Tocantins.</p>
+      </div>
+      <div class="map-standards map-standards-head reveal" id="dados">
+        <h3>📊 Padrões de Qualidade da Água</h3>
+        <p>Resultados do ponto selecionado comparados com os valores máximos permitidos pela Portaria GM/MS nº 888/2021.
+        </p>
+        <div class="params-context">
+          <span id="paramsPoint">Paraíso dos Ipês</span>
+          <div class="month-selector">
+            <span class="month-label">Mês da coleta:</span>
+            <button type="button" id="monthButton">Novembro/2026 ▾</button>
+            <div id="monthOptions" class="month-options">
+              <button type="button" data-month="junho">Junho/2026</button>
+              <button type="button" data-month="agosto">Agosto/2026</button>
+              <button type="button" data-month="setembro">Setembro/2026</button>
+              <button type="button" data-month="outubro">Outubro/2026</button>
+              <button type="button" data-month="novembro">Novembro/2026</button>
+            </div>
+          </div>
+          <span id="paramsQuality" class="quality-pill">A definir</span>
+        </div>
+      </div>
+      <div class="map-layout reveal">
+        <div class="map-main">
+          <div class="map-standards">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Parâmetro</th>
+                    <th>Resultado</th>
+                    <th>Unidade</th>
+                    <th>VMP (Máximo Permitido)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="paramsBody"></tbody>
+              </table>
+              <p id="paramsNote" class="table-note" hidden></p>
+            </div>
+          </div>
+          <div class="pcq-list-block">
+            <h3>Pontos de Coleta (17)</h3>
+            <div class="pcq-list">
+
+              <div class="pcq-card active" data-point="P1">
+                <div>
+                  <div class="pcq-id">Paraíso dos Ipês</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P2">
+                <div>
+                  <div class="pcq-id">Área Verde</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P3">
+                <div>
+                  <div class="pcq-id">Setor Bueno</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P4">
+                <div>
+                  <div class="pcq-id">Setor Marista</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P5">
+                <div>
+                  <div class="pcq-id">Nova Fronteira</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P6">
+                <div>
+                  <div class="pcq-id">Jardim América</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P7">
+                <div>
+                  <div class="pcq-id">Parque das Águas</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P8">
+                <div>
+                  <div class="pcq-id">Setor Bela Vista</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P9">
+                <div>
+                  <div class="pcq-id">Residencial Serra Verde</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P10">
+                <div>
+                  <div class="pcq-id">Jardim Limeira</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P11">
+                <div>
+                  <div class="pcq-id">Parque dos Buritis</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P12">
+                <div>
+                  <div class="pcq-id">Setor Universitário</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P13">
+                <div>
+                  <div class="pcq-id">Serrano I</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P14">
+                <div>
+                  <div class="pcq-id">Novo Jardim Paulista</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P15">
+                <div>
+                  <div class="pcq-id">Centro</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P16">
+                <div>
+                  <div class="pcq-id">Oeste</div>
+                </div>
+                <div class="pcq-status good"></div>
+              </div>
+
+              <div class="pcq-card" data-point="P17">
+                <div>
+                  <div class="pcq-id">Serrano II</div>
+                </div>
+                <div class="pcq-status"></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div class="map-sidebar">
+          <div class="map-container" style="position:relative;">
+            <iframe id="pcqMap" src="https://maps.google.com/maps?q=-10.1769,-48.8801&z=13&output=embed"
+              style="width:100%;height:100%;border:none;display:block;" title="Mapa de Paraíso do Tocantins"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+            </iframe>
+            <div
+              style="position:absolute;top:8px;left:8px;background:white;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--blue-deep);box-shadow:0 2px 8px rgba(0,0,0,.15);">
+              📍 <span id="pcqMapLabel">Paraíso do Tocantins – TO</span>
+            </div>
+          </div>
+
+
+          <div class="pcq-info-panel">
+            <h4 id="pcqTitle">Paraíso dos Ipês</h4>
+
+            <div class="info-row">
+              <span class="k">Código</span>
+              <span class="v" id="pcqCode">P1</span>
+            </div>
+
+            <div class="info-row">
+              <span class="k">Tipo de ponto</span>
+              <span class="v" id="pcqType">Residencial</span>
+            </div>
+
+            <div class="info-row">
+              <span class="k">Endereço</span>
+              <span class="v" id="pcqAddress">Rua 21, n. 201</span>
+            </div>
+
+            <div class="info-row">
+              <span class="k">Coordenadas</span>
+              <span class="v" id="pcqCoordinates">10°11'48.13"S 48°54'32.24"W</span>
+            </div>
+
+            <div class="info-row">
+              <span class="k">Foto do local</span>
+              <img id="pcqImage" src="img/P1 - Paraiso do Ipes.jpeg" alt="Foto do ponto de coleta Paraíso dos Ipês"
+                class="pcq-image">
+            </div>
+
+
+          </div>
+
+        </div>
+      </div>
+  </section>
+
+  <!-- ── SAMPLES SECTION ── -->
+  <section class="samples-section" id="amostras">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-tag">📷 Amostras</span>
+        <h2 class="section-title">Fotos dos pontos de coleta nos setores</h2>
+        <p class="section-sub">Veja as amostras de água coletadas em cada ponto de coleta (PCQ) de Paraíso do Tocantins.
+          Clique em uma foto para ampliar.</p>
+      </div>
+      <div class="samples-grid reveal" id="samplesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ── CONSCIENTIZAÇÃO SECTION (vídeos e fotos) ── -->
+  <section class="tips-section" id="conscientizacao">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-tag">🎬 Conscientização</span>
+        <h2 class="section-title">Vídeos e Fotos de Conscientização</h2>
+        <p class="section-sub">Assista e compartilhe conteúdos sobre o uso consciente da água e a preservação dos
+          recursos hídricos da nossa região.</p>
+      </div>
+
+      <h3 class="media-subtitle">🎥 Vídeos</h3>
+      <div class="media-grid">
+        <div class="media-card reveal">
+          <div class="media-frame media-empty">Vídeo em breve</div>
+          <div class="media-body">
+            <h4>Título do vídeo 1</h4>
+          </div>
+        </div>
+        <div class="media-card reveal">
+          <div class="media-frame media-empty">Vídeo em breve</div>
+          <div class="media-body">
+            <h4>Título do vídeo 2</h4>
+          </div>
+        </div>
+        <div class="media-card reveal">
+          <div class="media-frame media-empty">Vídeo em breve</div>
+          <div class="media-body">
+            <h4>Título do vídeo 3</h4>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="media-subtitle">📷 Fotos</h3>
+      <div class="media-grid">
+        <div class="media-card reveal">
+          <div class="media-frame media-empty">Foto em breve</div>
+          <div class="media-body">
+            <h4>Legenda da foto 1</h4>
+          </div>
+        </div>
+        <div class="media-card reveal">
+          <div class="media-frame media-empty">Foto em breve</div>
+          <div class="media-body">
+            <h4>Legenda da foto 2</h4>
+          </div>
+        </div>
+        <div class="media-card reveal">
+          <div class="media-frame media-empty">Foto em breve</div>
+          <div class="media-body">
+            <h4>Legenda da foto 3</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT SECTION ── -->
+  <section class="about-section" id="sobre">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-tag">ℹ️ O Projeto</span>
+        <h2 class="section-title">Sobre o Yporã</h2>
+        <p class="section-sub">O Yporã é uma iniciativa de transparência e conscientização sobre a qualidade da água em
+          Paraíso do Tocantins. Nosso objetivo é aproximar a população dos dados reais de monitoramento, promovendo
+          confiança e educação ambiental.</p>
+      </div>
+      <div class="team-grid reveal">
+        <div class="team-card team-card-clickable" role="button" tabindex="0" onclick="openModal('modal-tecnica')"
+          onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openModal('modal-tecnica'); }">
+          <div class="avatar">👩‍🔬</div>
+          <h4>Equipe Técnica</h4>
+          <p>Responsável pelo monitoramento e análise dos PCQs</p>
+          <span class="team-card-cta">📷 Ver fotos</span>
+        </div>
+        <div class="team-card">
+          <div class="avatar">💻</div>
+          <h4>Equipe de TI</h4>
+          <p>Desenvolvimento e manutenção da plataforma digital</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar">🏛️</div>
+          <h4>Gestão Municipal</h4>
+          <p>Supervisão e apoio institucional do projeto</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar">🌍</div>
+          <h4>Parceiros</h4>
+          <p>Instituições e organizações colaboradoras</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-area" style="text-decoration:none">
+          <div class="logo-icon"><img src="img/logo-ypora.png" alt="Logo do projeto Yporã"></div>
+          <div class="logo-text">
+            <strong>Yporã</strong>
+            <span>Paraíso do Tocantins</span>
+          </div>
+        </div>
+        <p class="footer-desc"><strong>Yporã</strong> vem do tupi — <em>y</em> (água) + <em>porã</em> (bonita, boa) — e
+          significa <strong>“água limpa”</strong>. É esse o nosso objetivo: monitorar a qualidade da água de Paraíso do
+          Tocantins com transparência, ciência e conscientização.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <a href="#inicio">Início</a>
+        <a href="#mapa">Mapa dos PCQs</a>
+        <a href="#amostras">Fotos das Amostras</a>
+        <a href="#dados">Dados</a>
+      </div>
+      <div class="footer-col">
+        <h4>Mais</h4>
+        <a href="#conscientizacao">Conscientização</a>
+        <a href="#sobre">Sobre o Projeto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <p>📧 nascente@gmail.com</p>
+        <p>📸 @nascentes.to</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Yporã · Paraíso do Tocantins</span>
+      <span>Direitos Autorais Reservados</span>
+    </div>
+  </footer>
+
   <!-- MODAL GALERIA EQUIPE TÉCNICA -->
-<div id="modal-tecnica" class="modal">
-  <div class="modal-content">
-    <span class="close-btn" onclick="closeModal('modal-tecnica')">&times;</span>
-    <h2>Equipe Técnica</h2>
-    <p>Atividades de campo, coletas e análises laboratoriais em Paraíso do Tocantins.</p>
-    
-    <div class="gallery-grid">
-      <!-- Foto Principal do Grupo -->
-      <div class="gallery-item main-photo">
-        <img src="img/equipe-grupo.jpeg" alt="Equipe Técnica no campo">
-        <span>Equipe de campo e monitoramento</span>
-      </div>
+  <div id="modal-tecnica" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('modal-tecnica')">&times;</span>
+      <h2>Equipe Técnica</h2>
+      <p>Atividades de campo, coletas e análises laboratoriais em Paraíso do Tocantins.</p>
 
-      <!-- Outras Fotos das Atividades -->
-      <div class="gallery-item">
-        <img src="img/equipe-lab-1.jpeg" alt="Análise em laboratório">
-        <span>Análise no laboratório</span>
-      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item main-photo">
+          <img src="img/equipe-grupo.jpeg" alt="Equipe Técnica no campo">
+          <span>Equipe de campo e monitoramento</span>
+        </div>
 
-      <div class="gallery-item">
-        <img src="img/equipe-lab-2.jpeg" alt="Medição de parâmetros">
-        <span>Preparo e medição de amostras</span>
-      </div>
+        <div class="gallery-item">
+          <img src="img/equipe-lab-1.jpeg" alt="Análise em laboratório">
+          <span>Análise no laboratório</span>
+        </div>
 
-      <div class="gallery-item">
-        <img src="img/equipe-campo-1.jpeg" alt="Coleta de água">
-        <span>Coleta de amostra em ponto residencial</span>
-      </div>
+        <div class="gallery-item">
+          <img src="img/equipe-lab-2.jpeg" alt="Medição de parâmetros">
+          <span>Preparo e medição de amostras</span>
+        </div>
 
-      <div class="gallery-item">
-        <img src="img/equipe-campo-2.jpeg" alt="Coleta de campo">
-        <span>Coleta de água em torneira</span>
+        <div class="gallery-item">
+          <img src="img/equipe-campo-1.jpeg" alt="Coleta de água">
+          <span>Coleta de amostra em ponto residencial</span>
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/equipe-campo-2.jpeg" alt="Coleta de campo">
+          <span>Coleta de água em torneira</span>
+        </div>
       </div>
     </div>
   </div>
-</div>
-<!-- MODAL FOTO DA AMOSTRA -->
-<div id="modal-amostra" class="modal">
-  <div class="modal-content sample-modal">
-    <span class="close-btn" onclick="closeModal('modal-amostra')">&times;</span>
-    <h2 id="sampleModalTitle"></h2>
-    <p id="sampleModalInfo"></p>
-    <div class="sample-viewer">
-      <button type="button" class="sample-nav" id="samplePrev" aria-label="Foto anterior">‹</button>
-      <img id="sampleModalImg" src="" alt="">
-      <button type="button" class="sample-nav" id="sampleNext" aria-label="Próxima foto">›</button>
-    </div>
-    <div class="sample-modal-footer">
-      <span id="sampleModalCount"></span>
-      <button type="button" class="btn-primary" id="sampleShowData">🗺️ Ver dados deste ponto</button>
+
+  <!-- MODAL FOTO DA AMOSTRA -->
+  <div id="modal-amostra" class="modal">
+    <div class="modal-content sample-modal">
+      <span class="close-btn" onclick="closeModal('modal-amostra')">&times;</span>
+      <h2 id="sampleModalTitle"></h2>
+      <p id="sampleModalInfo"></p>
+      <div class="sample-viewer">
+        <button type="button" class="sample-nav" id="samplePrev" aria-label="Foto anterior">‹</button>
+        <img id="sampleModalImg" src="" alt="">
+        <button type="button" class="sample-nav" id="sampleNext" aria-label="Próxima foto">›</button>
+      </div>
+      <div class="sample-modal-footer">
+        <span id="sampleModalCount"></span>
+        <button type="button" class="btn-primary" id="sampleShowData">🗺️ Ver dados deste ponto</button>
+      </div>
     </div>
   </div>
-</div>
-<script src="script.js"></script>
+  <script src="dados-pcq.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
