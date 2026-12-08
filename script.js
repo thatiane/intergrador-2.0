@@ -3,22 +3,23 @@
 // ============================================================
 
 const IMAGENS_PCQ = {
-  P1: "img/P1 - Paraiso do Ipes.jpeg",
-  P2: "img/P2 - Area verde.jpeg",
-  P3: "img/P3 - Setor Bueno.jpeg",
-  P4: "img/P4 - Setor Marista.jpeg",
-  P5: "img/P5 - NOVA FRONTEIRA.jpeg",
-  P6: "img/P6 - JARDIM AMERICA.jpeg",
-  P7: "img/P7 - PARQUE DAS AGUAS.jpeg",
-  P8: "img/P8- Bela Vista.jpg.jpeg.jpeg",
-  P9: "img/P9 - Residencial Serra Verde.jpeg",
-  P10: "img/P10 - Jardim Limeira.jpeg",
-  P11: "img/P11 - Parque dos Buritis.jpeg",
-  P12: "img/P12 - Universitario.jpeg",
-  P13: "img/P13 - Serrano 1.jpg.jpeg",
-  P14: "img/P14 - Novo Jardim Paulista.jpg.jpeg",
-  P15: "img/P15 - Centro.jpg.jpeg",
-  P16: "img/P16 - Setor Oeste.jpg.jpeg"
+  P1: "img/pontos-coleta/p1-paraiso-ipes.jpeg",
+  P2: "img/pontos-coleta/p2-area-verde.jpeg",
+  P3: "img/pontos-coleta/p3-setor-bueno.jpeg",
+  P4: "img/pontos-coleta/p4-setor-marista.jpeg",
+  P5: "img/pontos-coleta/p5-nova-fronteira.jpeg",
+  P6: "img/pontos-coleta/p6-jardim-america.jpeg",
+  P7: "img/pontos-coleta/p7-parque-aguas.jpeg",
+  P8: "img/pontos-coleta/p8-bela-vista.jpeg",
+  P9: "img/pontos-coleta/p9-residencial-serra-verde.jpeg",
+  P10: "img/pontos-coleta/p10-jardim-limeira.jpeg",
+  P11: "img/pontos-coleta/p11-parque-buritis.jpeg",
+  P12: "img/pontos-coleta/p12-universitario.jpeg",
+  P13: "img/pontos-coleta/p13-serrano-1.jpeg",
+  P14: "img/pontos-coleta/p14-novo-jardim-paulista.jpeg",
+  P15: "img/pontos-coleta/p15-centro.jpeg",
+  P16: "img/pontos-coleta/p16-setor-oeste.jpeg",
+  P17: "img/pontos-coleta/p17-serrano-2.jpeg"
 };
 
 const PARAMETROS_TABELA = [
@@ -718,7 +719,134 @@ function configurarGaleriaAmostras() {
 }
 
 // ============================================================
-// 6. INICIALIZAÇÃO
+// 6. CONTROLE DOS VÍDEOS DE CONSCIENTIZAÇÃO
+// ============================================================
+
+function configurarVideosConscientizacao() {
+  const videos = document.querySelectorAll("#conscientizacao video");
+  videos.forEach(videoAtual => {
+    videoAtual.addEventListener("play", () => {
+      videos.forEach(outroVideo => {
+        if (outroVideo !== videoAtual && !outroVideo.paused) {
+          outroVideo.pause();
+        }
+      });
+    });
+  });
+}
+
+// ============================================================
+// 7. RELATÓRIOS TÉCNICOS MENSAIS
+// ============================================================
+
+const RELATORIOS_TECNICOS = [
+  {
+    mesCodigo: "06",
+    mesAno: "Junho / 2026",
+    coletas: "Coletas: 27 e 28/05/2026",
+    pontos: "Pontos P1 a P16 (16 setores)",
+    resumo:
+      "Análise inicial dos 16 pontos urbanos. Conformidade geral de pH, fluoreto e microbiologia; alerta pontual de cloro residual livre abaixo de 0,2 mg/L nos setores Serra Verde (P9) e Jardim Limeira (P10).",
+    arquivo: "relatorios/relatorio_06_2026.pdf"
+  },
+  {
+    mesCodigo: "08",
+    mesAno: "Agosto / 2026",
+    coletas: "Coletas: 11 e 18/08/2026",
+    pontos: "Pontos P1 a P16 (16 setores)",
+    resumo:
+      "Acompanhamento mensal após hidrômetro. Identificada reincidência de baixo cloro residual em P9 e P10 e presença pontual de coliformes totais em P4, P6, P9 e P11, com ausência de coliformes termotolerantes.",
+    arquivo: "relatorios/relatorio_08_2026.pdf"
+  },
+  {
+    mesCodigo: "09",
+    mesAno: "Setembro / 2026",
+    coletas: "Coletas: 01 e 15/09/2026",
+    pontos: "Pontos P1 a P16 (16 setores)",
+    resumo:
+      "Avaliação detalhada da rede de distribuição. Baixo residual de cloro observado em P2, P7, P9 e P10 e ocorrência de coliformes totais em P5, P9, P10, P11 e P16; ausência total de contaminação fecal.",
+    arquivo: "relatorios/relatorio_09_2026.pdf"
+  },
+  {
+    mesCodigo: "10",
+    mesAno: "Outubro / 2026",
+    coletas: "Coletas: 06 e 20/10/2026",
+    pontos: "Pontos P1 a P17 (+ Serrano 2)",
+    resumo:
+      "Inclusão do ponto complementar P17 (Serrano 2) durante crise hídrica e racionamento. Desabastecimento impediu coleta físico-química em P1 e P5; alterações registradas em P2, P6, P9 e P10.",
+    arquivo: "relatorios/relatorio_10_2026.pdf"
+  },
+  {
+    mesCodigo: "11",
+    mesAno: "Novembro / 2026",
+    coletas: "Coleta: 24/11/2026",
+    pontos: "Pontos P1 a P17 (17 setores)",
+    resumo:
+      "Monitoramento sob racionamento hídrico (sem água na rede em P3 e P4). Irregularidades críticas de cloro e coliformes em P1, P10, P11, P13, P14 e P17, reforçando a necessidade de ajustes operacionais.",
+    arquivo: "relatorios/relatorio_11_2026.pdf"
+  }
+];
+
+function renderizarRelatorios(filtroMes = "todos") {
+  const grid = document.getElementById("grid-relatorios");
+  if (!grid) return;
+
+  const filtrados =
+    filtroMes === "todos"
+      ? RELATORIOS_TECNICOS
+      : RELATORIOS_TECNICOS.filter(item => item.mesCodigo === filtroMes);
+
+  grid.innerHTML = filtrados
+    .map(
+      rel => `
+    <article class="relatorio-card reveal">
+      <div>
+        <div class="relatorio-meta">
+          <span class="relatorio-tag">${rel.mesAno}</span>
+          <span>${rel.coletas}</span>
+        </div>
+        <h3>Relatório Técnico — ${rel.mesAno}</h3>
+        <p class="relatorio-resumo"><strong>Abrangência:</strong> ${rel.pontos}.<br>${rel.resumo}</p>
+      </div>
+      <div class="relatorio-links">
+        <a href="${rel.arquivo}" target="_blank" rel="noopener noreferrer" class="btn-relatorio btn-visualizar">
+          Abrir PDF
+        </a>
+        <a href="${rel.arquivo}" download class="btn-relatorio btn-baixar">
+          Baixar
+        </a>
+      </div>
+    </article>
+  `
+    )
+    .join("");
+
+  grid.querySelectorAll(".relatorio-card").forEach(card => {
+    revealObserver.observe(card);
+    requestAnimationFrame(() => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        card.classList.add("visible");
+      }
+    });
+  });
+}
+
+function configurarRelatorios() {
+  renderizarRelatorios();
+
+  const botoes = document.querySelectorAll(".filtro-btn");
+  botoes.forEach(btn => {
+    btn.addEventListener("click", () => {
+      botoes.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderizarRelatorios(btn.dataset.mes);
+    });
+  });
+}
+
+// ============================================================
+// 8. INICIALIZAÇÃO
 // ============================================================
 
 configurarNavegacao();
@@ -733,8 +861,9 @@ atualizarResumoInicial();
 
 configurarModais();
 configurarGaleriaAmostras();
+configurarVideosConscientizacao();
+configurarRelatorios();
 configurarRevelacao();
-
 
 window.addEventListener("load", sincronizarAlturaMapaTabela);
 window.addEventListener("resize", sincronizarAlturaMapaTabela);
